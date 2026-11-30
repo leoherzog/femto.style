@@ -173,7 +173,8 @@ body > main > .proof > .toolbar > fieldset > input[type=radio]:not(:checked) {
    ::part(), the one way into the frame's shadow root: a page rule wins over femto's :host rules, so
    femto's colors follow the page from the first paint, and the browser's own do with femto off. The
    text color is CanvasText, the browser's text color in that scheme: Firefox's initial color is
-   black in the dark scheme too (Firefox 160) */
+   black in the dark scheme too (Firefox 160). Its window bar, as on /examples' mockups, is in
+   common.css */
 body > main > .proof > div[data-femto-demo] {
   all: initial;
   display: block;

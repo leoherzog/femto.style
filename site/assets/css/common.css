@@ -1,6 +1,7 @@
 /* The site's shared styles, on every page after femto (and on /docs its responsive-spacings
    option): the site's color tokens, the header, document and footer layout, the plain buttons and
-   what hides without JavaScript, the skip link, screen-reader-only text, logo and theme toggle, and
+   what hides without JavaScript, the skip link, screen-reader-only text, logo and theme toggle, the
+   window bar on the frames of /examples' mockups and the homepage's femto off and on block, and
    print. Code blocks are in code.css. */
 
 /**
@@ -291,6 +292,55 @@ span[role=img] {
   from {
     transform: scale(0.5);
     opacity: 0;
+  }
+}
+
+/**
+ * Window bar: three dots and an address across a frame's top edge, so what the frame holds reads as
+ * a page of its own rather than part of this one: /examples' mockups (examples.css) and the
+ * homepage's femto off and on block (landing.css). It is the frame's ::before, and sets every
+ * inherited value it uses, since each frame passes down only initial ones (all: initial). The
+ * address is example.com and, on /examples, the frame's data-example. With the alternative text
+ * syntax it is decorative, as the section's heading already names what the frame shows, and without
+ * that syntax the bar shows the dots alone, so no screen reader reads a made-up address.
+ */
+:is(body > main > section.example, dialog[data-example-modal] > article) > div[data-example]::before,
+body > main > .proof > div[data-femto-demo]::before {
+  content: "";
+  display: block;
+  height: 2.25rem;
+  margin: calc(var(--femto-spacing) * -1) calc(var(--femto-spacing) * -1) var(--femto-spacing);
+  padding-inline: calc(var(--femto-spacing) + 3.5rem) var(--femto-spacing);
+  overflow: hidden;
+  border-bottom: var(--femto-border-width) solid var(--femto-muted-border-color);
+  border-radius: var(--femto-border-radius) var(--femto-border-radius) 0 0;
+  background-color: var(--femto-code-background-color);
+  background-image:
+    radial-gradient(circle closest-side, var(--femto-form-element-border-color) 92%, transparent),
+    radial-gradient(circle closest-side, var(--femto-form-element-border-color) 92%, transparent),
+    radial-gradient(circle closest-side, var(--femto-form-element-border-color) 92%, transparent);
+  background-position:
+    left var(--femto-spacing) center,
+    left calc(var(--femto-spacing) + 1.125rem) center,
+    left calc(var(--femto-spacing) + 2.25rem) center;
+  background-size: 0.75rem 0.75rem;
+  background-repeat: no-repeat;
+  color: var(--femto-muted-color);
+  font-family: var(--femto-font-family);
+  font-size: 0.875rem;
+  line-height: 2.25rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@supports (content: "" / "") {
+  :is(body > main > section.example, dialog[data-example-modal] > article) > div[data-example]::before {
+    content: "example.com/" attr(data-example) / "";
+  }
+
+  body > main > .proof > div[data-femto-demo]::before {
+    content: "example.com" / "";
   }
 }
 
