@@ -35,12 +35,20 @@ jobs:
         with:
           persist-credentials: false
       # One commit with its files is enough: criteria 12 and 13 read them with git, never from a
-      # working tree. A commit that was never pushed to femto's GitHub repository fails here.
+      # working tree. A commit that was never pushed to femto's GitHub repository fails here. A fetch
+      # by commit brings no tags, so for a release, whose version has no "-", the step also fetches
+      # its tag v<version>: Decision 4's check (criterion 12) reads that tag's commit. A release tag
+      # that was never pushed fails here.
       - name: Fetch femto at the vendored commit
         run: |
           commit=$(sed -n 's/^commit: //p' site/vendor/femto/SOURCE)
+          version=$(sed -n 's/^version: //p' site/vendor/femto/SOURCE)
+          case "$version" in
+            *-*) tagref=() ;;
+            *) tagref=("refs/tags/v${version}:refs/tags/v${version}") ;;
+          esac
           git init --quiet ../femto
-          git -C ../femto fetch --quiet --depth 1 https://github.com/leoherzog/femto "$commit"
+          git -C ../femto fetch --quiet --depth 1 https://github.com/leoherzog/femto "$commit" "${tagref[@]}"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
