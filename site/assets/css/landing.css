@@ -173,12 +173,15 @@ body > main > .proof > .toolbar > fieldset > input[type=radio]:not(:checked) {
    ::part(), the one way into the frame's shadow root: a page rule wins over femto's :host rules, so
    femto's colors follow the page from the first paint, and the browser's own do with femto off. The
    text color is CanvasText, the browser's text color in that scheme: Firefox's initial color is
-   black in the dark scheme too (Firefox 160). Its window bar, as on /examples' mockups, is in
-   common.css */
+   black in the dark scheme too (Firefox 160). The font family is named: serif, the browsers' own
+   default family (Times), since Safari 27.3 keeps the page's femto font through all: initial and
+   font-family: initial alike (measured 2026-12-16), so the block kept femto's font with femto off.
+   Its window bar, as on /examples' mockups, is in common.css */
 body > main > .proof > div[data-femto-demo] {
   all: initial;
   display: block;
   color: CanvasText;
+  font-family: serif;
   margin-bottom: var(--femto-spacing);
   padding: var(--femto-spacing);
   border: var(--femto-border-width) solid var(--femto-muted-border-color);
