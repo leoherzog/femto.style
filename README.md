@@ -56,10 +56,27 @@ A docs section names the README section it covers with its `readme` key in `site
 
 ### When femto 3.0.0 is released
 
-1. Vendor the release tag, `git -C ../femto fetch --tags` then `npm run vendor -- ../femto v3.0.0`, and review what it prints.
-2. Delete the prerelease note: the `<section>` in `site/docs/sections/quick-start.html` that begins "The `@3` links and commands in these docs work once 3.0.0 is released", with its `@beta` commands, the "Until 3.0.0 is released" paragraph in `site/docs/sections/theme-picker.html`, and the "Until 3.0.0 is released" paragraph in `site/docs/sections/migration.html`. Once `SOURCE`'s version is a release, criterion 13's prerelease wording check fails until all three are gone.
-3. The docs' `@3` links work once 3.0.0 is on npm. Once `SOURCE` says 3.0.0, the link check no longer exempts them, so `uv run tests/static_checks.py --criteria links --external` passes only after femto is published.
-4. Bring the skill's evals up to the release. Criterion 17 fails until the version pinned in `skills/femto/evals/vite-brand-purple/files/package.json` and `place-femto.sh` is `SOURCE`'s. No check reads the prerelease wording in `pricing-page-cdn`'s `case.yaml` and its grader `02-version-resolves.md`, so change that by hand, then run the evals ([Agent skill](#agent-skill)).
+In this order. Each step names the check that enforces it, or says that none does.
+
+1. Release femto first, in its own repository: the release commit, the tag `v3.0.0` pushed to GitHub, the GitHub release, and `npm publish`. The Check workflow fetches the tag from femto's GitHub repository once `SOURCE` names a release, so a tag that exists only on your machine fails the run. No check in CI asks npm.
+2. Wait for the CDN. The docs' `@3` URLs sit in code samples, which no check fetches, the external link check included, so ask jsDelivr yourself until each answers 200 and names 3.0.0:
+
+   ```bash
+   for f in dist/femto.min.css dist/femto.colors.min.css css/themes/jade.css css/options/responsive-spacings.css css/options/fixed-typography.css; do
+     curl -sIL -o /dev/null -w "%{http_code} $f\n" "https://cdn.jsdelivr.net/npm/@leoherzog/femto@3/$f"
+   done
+   curl -sIL "https://cdn.jsdelivr.net/combine/npm/@leoherzog/femto@3/dist/femto.min.css,npm/@leoherzog/femto@3/css/themes/jade.css" | head -n 1
+   curl -sIL https://cdn.jsdelivr.net/npm/@leoherzog/femto@3/dist/femto.min.css | grep -i x-jsd-version
+   ```
+
+   Until then `@3` answers 404, since jsDelivr and npm skip prereleases for a range. Do not deploy the release's docs before it answers.
+3. Vendor the release tag, `git -C ../femto fetch --tags` then `npm run vendor -- ../femto v3.0.0`, and review what it prints. Criterion 12 fails unless `SOURCE`'s tag names `v3.0.0` and the vendored files equal that tag's commit.
+4. Delete the three prerelease notes: the `<section>` in `site/docs/sections/quick-start.html` that begins "The `@3` links and commands in these docs work once 3.0.0 is released", with its `@beta` commands, the "Until 3.0.0 is released" paragraph in `site/docs/sections/theme-picker.html`, and the "Until 3.0.0 is released" paragraph in `site/docs/sections/migration.html`. Once `SOURCE`'s version is a release, criterion 13's prerelease wording check fails until all three are gone.
+5. Update the byte counts in `site/docs/sections/modules.html` if the vendor changed a module's size: the module's row and the table's total. At femto `fdb48fef`, `components/tooltip.css` went from 5,490 to 5,696 bytes and the total from 111,096 to 111,302. Criterion 13's drift check fails on a stale count and names the row.
+6. Carry any change to femto README's "Browser support" into `site/docs/sections/browser-support.html`. The vendor run lists the README sections that changed, but no check compares the browser versions, so read the two side by side.
+7. Bring the skill up to the release. In `skills/femto/SKILL.md`, reword the two sentences on prereleases: "While femto is in prerelease, Quick start says what to write instead", and "Quick start's note on prereleases is the usual remedy". In the evals, change the version pinned in `skills/femto/evals/vite-brand-purple/files/package.json` and `place-femto.sh` to `SOURCE`'s, and reword `pricing-page-cdn`'s `case.yaml` ("resolves before 3.0.0 ships") and its grader `02-version-resolves.md` ("before 3.0.0 is released (@beta or 3.0.0-beta.N)"). Criterion 17 fails on the pins, and criterion 13's prerelease wording check reads `SKILL.md` and each eval's `case.yaml`, `prompt.md` and graders, so it fails on the wording. No check runs the evals: run them by hand ([Agent skill](#agent-skill)).
+8. Write nothing on the site about moving from the beta. Once `SOURCE` is a release, criterion 13 fails any page, script or skill text with `@beta`, "prerelease", "the beta" or "until 3.0.0 is released", so a note for people who loaded a beta belongs in femto's release notes and `CHANGELOG.md`.
+9. Build and check, then ship in the two steps of [Deploy](#deploy): `npm run build`, `uv run tests/static_checks.py` and `npm run lint`; push `dev` and wait for its Check run to pass; push the same commit to `main`. Then run the checks that ask the network, by hand: `uv run tests/static_checks.py --criteria links --external` and `uv run tests/static_checks.py --criteria release --external`. The link check asks npm's registry for the docs' link to femto's npm page, since npm's website answers 403 to every script, and no longer exempts femto's npm and jsDelivr links once `SOURCE` says 3.0.0, so it passes only after step 1. It does not prove the `@3` URLs of step 2.
 
 ## Agent skill
 

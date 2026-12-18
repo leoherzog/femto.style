@@ -43,8 +43,9 @@ since Pages redirects it), and so do dist CSS url()s and the web app manifest's 
 links to other origins open in the same tab (same_tab_checks; PLAN.md Rules, Markup): no target and
 no rel noopener or noreferrer, except in example markup criterion 13 compares with its sample (a
 declarative shadow root, or a /docs article whose last element is its footer.code). External links
-are listed; --external fetches each once (HEAD, then GET when HEAD fails, redirects followed) and
-fails on any that answers 400 or more or not at all, except femto's npm and jsDelivr URLs while
+are listed; --external fetches each once (HEAD, then GET when HEAD fails, redirects followed; an npm
+package page, www.npmjs.com/package/<name>, by its registry.npmjs.org URL, since npm's website
+answers 403 to every script) and fails on any that answers 400 or more or not at all, except femto's npm and jsDelivr URLs while
 they cannot answer yet, keyed to SOURCE's version (awaits_publish), which are listed: a range or
 tag URL (@3, @alpha, or none) only while that version is a prerelease, and an exact-version URL
 only while that version is not on npm, which --external asks registry.npmjs.org (unreachable: only
@@ -218,8 +219,12 @@ Interpretations, where PLAN's wording leaves a choice:
   (it has a "-"), Quick start keeps the paragraph that copies femto README's alpha note (it names
   "prereleases" and @<SOURCE's prerelease tag>, the tag of 3.0.0-alpha.1 being alpha) and its
   exact-version link, and no page names another prerelease tag; once it is a release, no dist page
-  outside dist/vendor/ has any of PRERELEASE_WORDING (@alpha, @beta or @rc, "prerelease", "until
-  3.0.0 is released", "the alpha"), so the note goes when femto is released.
+  or script outside dist/vendor/ has any of PRERELEASE_WORDING (@alpha, @beta or @rc, "prerelease",
+  "until 3.0.0 is released", "before 3.0.0 ships", "the alpha", "3.0.0-beta.N"), so the note goes
+  when femto is released. The skill's prose is read the same way (skill_texts: skills/femto/SKILL.md,
+  which dist/.well-known/ serves, and each eval's case.yaml, prompt.md and graders), so its sentences
+  on prereleases go too. PRERELEASE_CONTROLS proves the patterns on every run: each planted text is
+  found as its kind, and innocent ones (a browser's Beta channel, schema_version) are not found.
   The drift part (femto changed, so the docs must follow) reads femto's files at the vendored commit
   with git, as 12 does, and each failure names the file to change: (a) every hand-written list of
   theme colors is femto's css/themes/*.css names plus azure, the default (THEME_LISTS: the ?theme=
@@ -345,7 +350,7 @@ Interpretations, where PLAN's wording leaves a choice:
   (effective_files), and the three files must be among them. README.md's install commands are the
   lines of its code blocks that begin with one of SKILL_COMMANDS. Of the evals the check reads only
   the .sh files' mode and the femto version, range or tag they pin (a numeric prefix passes, as in
-  criterion 13); no check runs them. SKILL_CONTROLS plants each fault in a copy on every run that
+  criterion 13); criterion 13 reads their prose for prerelease wording, and no check runs them. SKILL_CONTROLS plants each fault in a copy on every run that
   the copy passes. Production's answer is not checked (PLAN.md Risks, Agent skill).
 """
 
@@ -3531,14 +3536,38 @@ def content_checks(ctx: Context, r: Result) -> None:
 
 # femto's prerelease wording, as Quick start copies it from femto README's alpha note: a prerelease
 # dist-tag (@alpha, in prose or in a package URL), the word prerelease, a release still to come
-# ("until 3.0.0 is released") and the alpha as a thing to load ("load the alpha", "a later alpha").
+# ("until 3.0.0 is released", "before 3.0.0 ships"), the alpha as a thing to load ("load the alpha",
+# "a later alpha") and a prerelease version by its number ("3.0.0-beta.N").
 PRERELEASE_TAG = re.compile(r"(?:(?<![\w.@/-])|(?<=femto))@(alpha|beta|rc)\b", re.I)
 PRERELEASE_WORDING = (
     ("a prerelease dist-tag", PRERELEASE_TAG),
     ("the word prerelease", re.compile(r"\bpre-?releases?\b", re.I)),
-    ("a release still to come", re.compile(r"\b(?:until|once|before)\s+v?\d+\.\d+\.\d+\s+is\s+(?:out|released)\b", re.I)),
+    ("a release still to come",
+     re.compile(r"\b(?:until|once|before)\s+v?\d+\.\d+\.\d+\s+(?:is\s+(?:out|released|published)|ships|lands)\b", re.I)),
     ("an alpha, beta or release candidate to use",
      re.compile(r"\b(?:the|this|a later|is in)\s+(?:alpha|beta|release candidate)\b(?!\s+(?:channel|value|component))", re.I)),
+    ("a prerelease version", re.compile(r"(?<![\w.])v?\d+\.\d+\.\d+-(?:alpha|beta|rc)\b", re.I)),
+)
+# The check proves its patterns on every run: each text here must be found as the kind it names, or,
+# with None, not at all. The first ones are the skill's and its evals' wording at 3.0.0-beta.2; the
+# innocent ones are a browser's channel, an eval's schema_version, a release's own number and femto's
+# release notes.
+PRERELEASE_CONTROLS = (
+    ("npm install @leoherzog/femto@beta", "a prerelease dist-tag"),
+    ("(@beta or 3.0.0-beta.N)", "a prerelease dist-tag"),
+    ("While femto is in prerelease, Quick start says what to load", "the word prerelease"),
+    ("Quick start's note on prereleases is the usual remedy", "the word prerelease"),
+    ("Until 3.0.0 is released, @3 does not resolve", "a release still to come"),
+    ("a version\n  that resolves before 3.0.0 ships, followed by", "a release still to come"),
+    ("a version that resolves before 3.0.0 is released", "a release still to come"),
+    ("since a later beta may rename things", "an alpha, beta or release candidate to use"),
+    ("load the beta by its version", "an alpha, beta or release candidate to use"),
+    ("pinned to 3.0.0-beta.N", "a prerelease version"),
+    ("Chrome Beta and Firefox Beta, and the beta channel of Safari", None),
+    ('schema_version: "1.1"', None),
+    ("femto 3.0.0 is released under the MIT license, and @3 names it", None),
+    ("the alpha value of a color, and the release notes", None),
+    ("someone@beta.example and https://cdn.jsdelivr.net/npm/@beta/pkg", None),
 )
 
 
@@ -3553,34 +3582,71 @@ def section_of(doc: Node, sid: str) -> Node | None:
                 sections[0] if sections else None)
 
 
+def skill_texts(root: Path) -> list[Path]:
+    """The skill's prose, which criterion 13 reads for femto's prerelease wording: SKILL.md, which the
+    site also serves under dist/.well-known/ byte for byte (criterion 17), and each eval's case.yaml,
+    prompt.md and graders. An eval's files/ are a project's files, whose pins criterion 17 holds."""
+    evals = root / SKILL_EVALS
+    cases = sorted(d for d in evals.iterdir() if d.is_dir()) if evals.is_dir() else []
+    files = [root / SKILL_SOURCE]
+    for case in cases:
+        files += [case / "case.yaml", case / "prompt.md", *sorted((case / "graders").glob("*.md"))]
+    return [p for p in files if p.is_file()]
+
+
+def prerelease_wording(pieces: list[tuple[str, str]], tag: str = "") -> tuple[list[str], list[str]]:
+    """(each place a text has PRERELEASE_WORDING, those of them that are a dist-tag other than @<tag>).
+    A piece is (where, text); a where that ends with ":" is a file, and gets the match's line."""
+    hits, stale, seen = [], [], set()
+    for where, text in pieces:
+        for what, pattern in PRERELEASE_WORDING:
+            for m in pattern.finditer(text):
+                at = f"{where}{line_of(text, m.start())}" if where.endswith(":") else where
+                if (at, what, m.group(0).lower()) in seen:  # a code sample's text is also its block's prose
+                    continue
+                seen.add((at, what, m.group(0).lower()))
+                line = f"{at}: {what}: …{' '.join(text[max(0, m.start() - 40):m.end() + 40].split())}…"
+                hits.append(line)
+                if pattern is PRERELEASE_TAG and m.group(1).lower() != tag:
+                    stale.append(line)
+    return hits, stale
+
+
 def prerelease_checks(ctx: Context, r: Result, doc: Node, version: str) -> None:
     """Criterion 13: femto's prerelease wording follows SOURCE's version (docstring, 13)."""
     dist = ctx.dist
     skip = (dist / "vendor",)
+    # The controls: each text of PRERELEASE_CONTROLS is found as its kind, or not at all.
+    wrong = []
+    for text, kind in PRERELEASE_CONTROLS:
+        found = [h.split(": ", 2)[1] for h in prerelease_wording([("control", text)])[0]]
+        if (kind is None and found) or (kind is not None and kind not in found):
+            wrong.append(f"{text!r}: {'found as ' + ', '.join(found) if found else 'not found'}; expected "
+                         f"{kind or 'nothing'}")
+    r.fails(f"{len(wrong)} of the prerelease wording's controls (PRERELEASE_CONTROLS) are read wrongly, so the check "
+            "proves nothing:", wrong)
+    if not wrong:
+        planted = sum(1 for _, kind in PRERELEASE_CONTROLS if kind)
+        r.ok(f"controls: PRERELEASE_WORDING finds each of {planted} planted texts as its kind, and nothing in "
+             f"{len(PRERELEASE_CONTROLS) - planted} innocent ones")
     pieces: list[tuple[str, str]] = []  # (where, text)
     for p in files_under(dist, (".html",), skip):
         pieces += [(f"{rel(ctx.root, p)}:{line}", text) for _, line, text in page_texts(ctx.page(p))]
     for p in files_under(dist, (".js", ".mjs"), skip):
         text = p.read_text(encoding="utf-8", errors="replace")
         pieces += [(f"{rel(ctx.root, p)}:{line_of(text, o)}", v) for o, v in js_strings(text)]
+    skill = skill_texts(ctx.root)
+    pieces += [(f"{rel(ctx.root, p)}:", p.read_text(encoding="utf-8", errors="replace")) for p in skill]
     tag = re.split(r"[.\d]", version.split("-", 1)[1], maxsplit=1)[0].lower() if "-" in version else ""  # alpha
-    hits, stale, seen = [], [], set()
-    for where, text in pieces:
-        for what, pattern in PRERELEASE_WORDING:
-            for m in pattern.finditer(text):
-                if (where, what, m.group(0).lower()) in seen:  # a code sample's text is also its block's prose
-                    continue
-                seen.add((where, what, m.group(0).lower()))
-                line = f"{where}: {what}: …{' '.join(text[max(0, m.start() - 40):m.end() + 40].split())}…"
-                hits.append(line)
-                if pattern is PRERELEASE_TAG and m.group(1).lower() != tag:
-                    stale.append(line)
+    hits, stale = prerelease_wording(pieces, tag)
     if not tag:
-        r.fails(f"{len(hits)} place(s) keep femto's prerelease wording, but SOURCE's version {version} is a release: drop the "
-                "alpha note from site/docs/sections/quick-start.html, and every @alpha and 'until it is released' "
-                "(site/docs/sections/theme-picker.html and wherever these are):", list(dict.fromkeys(hits)), "more")
+        r.fails(f"{len(hits)} place(s) keep femto's prerelease wording, but SOURCE's version {version} is a release: delete the "
+                "prerelease note from site/docs/sections/quick-start.html and the 'Until it is released' paragraphs from "
+                f"theme-picker.html and migration.html, and reword {SKILL_SOURCE} and the evals' case.yaml, prompt.md and "
+                "graders, wherever these are (README.md, When femto 3.0.0 is released):", list(dict.fromkeys(hits)), "more")
         if not hits:
-            r.ok(f"SOURCE's version {version} is a release, and no page has femto's prerelease wording")
+            r.ok(f"SOURCE's version {version} is a release, and no page or script, nor the skill's {len(skill)} text files "
+                 f"({SKILL_SOURCE}, the evals' case.yaml, prompt.md and graders), has femto's prerelease wording")
         return
     r.fails(f"{len(stale)} prerelease dist-tag(s) are not SOURCE's @{tag} ({version}): change them to @{tag}:", stale, "more")
     quick = section_of(doc, "quick-start")
@@ -6150,7 +6216,8 @@ def fetch_external(url: str, timeout: float = 20.0) -> tuple[bool, str]:
     """HEAD, then GET when HEAD fails, following redirects: (answered below 400, what happened)."""
     import urllib.error
     import urllib.request
-    # A browser's User-Agent: some hosts (Figma, npm behind Cloudflare) answer 403 to a script's.
+    # A browser's User-Agent: some hosts (Figma) answer 403 to a script's. npm's website answers 403
+    # to a script whatever it sends, so fetch_link asks npm's registry for a package page.
     headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
                              "Chrome/140.0.0.0 Safari/537.36 (femto.style link check)",
                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en"}
@@ -6168,6 +6235,30 @@ def fetch_external(url: str, timeout: float = 20.0) -> tuple[bool, str]:
         except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as e:
             last = f"{method} {type(e).__name__}: {getattr(e, 'reason', e)}"
     return False, last
+
+
+# A package's page on npm's website, with or without a version (/v/<version>). www.npmjs.com is behind
+# a bot check that answers 403 to every script, a browser's User-Agent included (seen 2026-12-18), so
+# its pages are judged by npm's registry, which serves the same packages and versions to scripts.
+NPM_PAGE = re.compile(r"^https://(?:www\.)?npmjs\.com/package/((?:@[^/?#\s]+/)?[^/?#\s@][^/?#\s]*)(?:/v/([^/?#\s]+))?/?(?:[?#].*)?$")
+
+
+def npm_registry_url(url: str) -> str | None:
+    """The registry URL that says whether an npm package page exists: registry.npmjs.org/<package>,
+    a scope's / as %2f, with /<version> for a version's page. None for any other URL."""
+    m = NPM_PAGE.match(url)
+    if not m:
+        return None
+    return "https://registry.npmjs.org/" + m.group(1).replace("/", "%2f") + (f"/{m.group(2)}" if m.group(2) else "")
+
+
+def fetch_link(url: str) -> tuple[bool, str]:
+    """fetch_external for one external link, an npm package page by its registry URL."""
+    registry = npm_registry_url(url)
+    if registry is None:
+        return fetch_external(url)
+    ok, what = fetch_external(registry)
+    return ok, f"{what} at {registry} (npm's registry: www.npmjs.com answers 403 to scripts)"
 
 
 # A link to a file on the site repository's main branch: the edit links build.mjs writes, and the footer's.
@@ -6260,7 +6351,7 @@ def check_links(ctx: Context) -> Result:
         return r
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=8) as pool:
-        answers = dict(zip(ext, pool.map(fetch_external, ext)))
+        answers = dict(zip(ext, pool.map(fetch_link, ext)))
     version = (ctx.source() or {}).get("version", "")
     versions = npm_versions() if any(femto_specs(u) for u in ext) else None
     published = None if versions is None else version in versions
@@ -6286,7 +6377,9 @@ def check_links(ctx: Context) -> Result:
         else:
             bad.append(f"{u}: {what} (linked from {external[u][0]}" + (f" and {len(external[u]) - 1} more" if len(external[u]) > 1 else "") + ")")
     r.fails(f"{len(bad)} external link(s) fail (HEAD, then GET, redirects followed):", bad, "more")
-    r.ok(f"{good} of {len(ext)} external URLs answer below 400")
+    by_registry = [u for u in ext if npm_registry_url(u)]
+    r.ok(f"{good} of {len(ext)} external URLs answer below 400" + (
+        f" ({len(by_registry)} npm package page(s) asked of registry.npmjs.org: {', '.join(by_registry)})" if by_registry else ""))
     if pending:
         r.note(f"{len(pending)} external URL(s) cannot answer yet, by SOURCE's version; not judged:")
         for line in capped(pending):

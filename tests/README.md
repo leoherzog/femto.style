@@ -641,9 +641,19 @@ arguments to `static_checks.main(argv)`.
     3.0.0-alpha.1, the tag taken from the version) and `@leoherzog/femto@<version>`, and any other
     prerelease dist-tag (`@beta`, `@rc`) fails. Once it is a release, no dist page or script
     outside `dist/vendor/` may contain `PRERELEASE_WORDING`: `@alpha`, `@beta` or `@rc`,
-    "prerelease(s)", "until/once/before X.Y.Z is released", "the alpha", "a later alpha" or "is in
-    alpha". That wording is today in Quick start's note and in the Theme picker's "Until 3.0.0 is
-    released" paragraph.
+    "prerelease(s)", "until/once/before X.Y.Z is released" (or "is out", "is published", "ships",
+    "lands"), "the alpha", "a later alpha" or "is in alpha", and a prerelease version by its number
+    ("3.0.0-beta.N"). The skill's prose is read with the pages (`skill_texts`):
+    `skills/femto/SKILL.md`, which the site serves under `dist/.well-known/`, and each eval's
+    `case.yaml`, `prompt.md` and `graders/*.md`; an eval's `files/` are not read, and criterion 17
+    holds their pins. That wording is today in Quick start's note, in the "Until 3.0.0 is released"
+    paragraphs of the Theme picker and Migration sections, in two sentences of `SKILL.md`, and in
+    `pricing-page-cdn`'s `case.yaml` and its grader `02-version-resolves.md`. In a copy vendored
+    from a `v3.0.0` tag the check failed on exactly those, 15 places, and passed once they were
+    reworded (2026-12-18).
+    **Controls.** Every run first reads `PRERELEASE_CONTROLS`: ten texts that must each be found
+    as their kind, and five that must not be found (a browser's Beta channel, `schema_version`, "3.0.0
+    is released", "the alpha value", `@beta` inside an address or a scope).
   - **Drift**: the docs follow femto at the vendored commit, read with git. Each failure line starts
     with `drift:` and names the file to change. (a) Every hand-written list of theme colors
     (`THEME_LISTS`) equals `css/themes/*.css`'s names plus azure: the array in
@@ -773,7 +783,8 @@ arguments to `static_checks.main(argv)`.
     `skill_installs()`'s five.
   - The evals: at least one case, every `.sh` file executable, and each version, range or tag an
     eval gives `@leoherzog/femto` is `SOURCE`'s version (a numeric prefix passes, as in criterion
-    13). No check runs the evals, or reads their prerelease wording or browser versions.
+    13). Criterion 13 reads their prose for prerelease wording. No check runs the evals or reads
+    their browser versions.
   - **Controls.** Every run copies the skill's files, `README.md` and `dist/`, writes the copy's
     `.well-known/` from the copy's own source, and plants the faults of `SKILL_CONTROLS` one at a
     time, each in one file: a `package.json` beside `SKILL.md`, a root `plugin.json`, a wrong
@@ -828,9 +839,12 @@ uv run tests/static_checks.py --criteria links --external --dist /path/to/build 
   not judged. A planted `target="_blank"` on an edit link and on the homepage's Baseline link both
   failed on 2026-11-10.
 - **External links** are listed. With `--external` each distinct URL is fetched once (HEAD, then GET
-  when HEAD fails, redirects followed, with a browser's User-Agent, since Figma and npm answer 403
-  to a script's), and one that answers 400 or more, or not at all, fails, except one kind, which is
-  listed:
+  when HEAD fails, redirects followed, with a browser's User-Agent, since Figma answers 403 to a
+  script's). npm's website answers 403 to every script, a browser's User-Agent included, so a link
+  to a package's page, `www.npmjs.com/package/<name>` with or without `/v/<version>`, is judged by
+  npm's registry (`fetch_link`): `https://registry.npmjs.org/<name>`, a scope's `/` as `%2f`, with
+  `/<version>` for a version's page. A URL that answers 400 or more, or not at all, fails, except
+  one kind, which is listed:
   - femto's npm and jsDelivr URLs while they cannot answer yet, keyed to `SOURCE`'s version
     (`awaits_publish`). A range or tag URL (`@3`, `@alpha`, or no version, package pages included)
     is exempt only while the version is a prerelease. An exact-version URL is exempt only while that
