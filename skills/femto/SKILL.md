@@ -64,7 +64,7 @@ curl -fsSL https://femto.style/examples | sed -n '/id="pricing"/,/<section class
 
 ### The version in use
 
-The site documents the newest femto. Check which version the project loads, from its `package.json`, lockfile or CDN URL. A link or install command in any docs section can name a version that is not released yet, and then answers 404. While femto is in prerelease, Quick start says what to write instead: apply that to every femto URL and command you copy, in a new project or an old one. When the project loads an older version, its own README describes it, with the CSS it ships beside it:
+The site documents the newest femto. Check which version the project loads, from its `package.json`, lockfile or CDN URL. When the project loads an older version, its own README describes it, with the CSS it ships beside it:
 
 - `node_modules/@leoherzog/femto/README.md`, with `css/` and `dist/`
 - `https://cdn.jsdelivr.net/npm/@leoherzog/femto@<version>/README.md`
@@ -79,6 +79,6 @@ Read the README and CSS in the installed package: `dist/femto.css` and `dist/fem
 
 Search the femto CSS the project loads for every femto class and `--femto-*` name you wrote. A name absent from the CSS is wrong. A name absent from the docs' Tokens section may still be valid, since that section leaves some out.
 
-Request every femto URL you linked and confirm it answers with CSS. A stylesheet that answers 404 leaves the page unstyled, with no error, and Quick start's note on prereleases is the usual remedy.
+Request every femto URL you linked and confirm it answers with CSS. A stylesheet that answers 404 leaves the page unstyled, with no error: check the version and the file path in the URL against the docs, and `npm view @leoherzog/femto dist-tags` for the published versions.
 
 If you can open the page in a browser, look at it in both color schemes.

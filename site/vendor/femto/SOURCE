@@ -1,6 +1,6 @@
 # Written by npm run vendor (vendor.mjs). Do not edit: run it again to change femto.
-commit: 2ede685fd5b1017e2d8151d0f6b7f350496a8fc3
-tag: v3.0.0-beta.2
-refs: refs/heads/dev, refs/heads/main, refs/remotes/origin/HEAD, refs/remotes/origin/dev, refs/remotes/origin/main, refs/tags/v3.0.0-beta.2
-version: 3.0.0-beta.2
+commit: ccb641691617d1d7ea6024648dd5382b4fa99314
+tag: v3.0.0
+refs: refs/heads/dev, refs/remotes/origin/HEAD, refs/remotes/origin/dev, refs/remotes/origin/main, refs/tags/v3.0.0
+version: 3.0.0
 source: ../femto
