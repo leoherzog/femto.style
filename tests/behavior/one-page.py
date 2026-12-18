@@ -16,7 +16,7 @@ from behavior import HEADING_LINE, check
 
 GROUP = "one-page"
 
-# The sections in menu order, as the working tree's site/docs/menu.json lists them (40 on 2026-11-09).
+# The sections in menu order, as the working tree's site/docs/menu.json lists them (43 on 2026-12-18).
 MENU_IDS = [s["id"] for c in json.loads((Path(__file__).resolve().parents[2] / "site/docs/menu.json").read_text(
     encoding="utf-8"))["categories"] for s in c["sections"]]
 
@@ -483,7 +483,7 @@ def spy_fast_scroll(page):
 def spy_categories(page):
     """The nav, its categories, the breadcrumb and the title follow the spy through every section:
     for each of the nav's links in order (one per section, as site/docs/menu.json lists
-    them: 40 on 2026-11-09), with the page scrolled so
+    them: 43 on 2026-12-18), with the page scrolled so
     that section's heading is on its line (or as far as the page goes, for the last), the one current
     link is its own (aria-current="true"), its category's summary alone is current and that category
     is open, the breadcrumb's chapter names the category and its last item the section (its h1's

@@ -26,7 +26,7 @@
 #                                      off. About 2 minutes.
 #
 # The durations come from the earlier Safari passes (tests/README.md, Owner's Safari steps): the
-# behavior suite took 411 s in Light and 12 s in Dark (p4-behavior-safari-*-2), before the loads
+# behavior suite took 411 s in Light and 12 s in Dark (an earlier Safari pass), before the loads
 # group was added.
 set -u
 cd "$(dirname "$0")/.." || exit 1

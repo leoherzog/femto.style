@@ -646,11 +646,11 @@ arguments to `static_checks.main(argv)`.
     ("3.0.0-beta.N"). The skill's prose is read with the pages (`skill_texts`):
     `skills/femto/SKILL.md`, which the site serves under `dist/.well-known/`, and each eval's
     `case.yaml`, `prompt.md` and `graders/*.md`; an eval's `files/` are not read, and criterion 17
-    holds their pins. That wording is today in Quick start's note, in the "Until 3.0.0 is released"
+    holds their pins. At 3.0.0-beta.2 that wording was in Quick start's note, in the "Until 3.0.0 is released"
     paragraphs of the Theme picker and Migration sections, in two sentences of `SKILL.md`, and in
     `pricing-page-cdn`'s `case.yaml` and its grader `02-version-resolves.md`. In a copy vendored
     from a `v3.0.0` tag the check failed on exactly those, 15 places, and passed once they were
-    reworded (2026-12-18).
+    reworded (2026-12-18), as they were for the release.
     **Controls.** Every run first reads `PRERELEASE_CONTROLS`: ten texts that must each be found
     as their kind, and five that must not be found (a browser's Beta channel, `schema_version`, "3.0.0
     is released", "the alpha value", `@beta` inside an address or a scope).
@@ -852,9 +852,7 @@ uv run tests/static_checks.py --criteria links --external --dist /path/to/build 
     when the registry does not answer, the exemption holds only while the version is a prerelease.
 
   An "Edit this section on GitHub" link (`EDIT_LINK`) that answers 404 fails, a file this branch
-  adds included: it answers once the owner pushes `main` (Decision 11). The sections `tokens`,
-  `elements` and `media` are not on `main` yet, so `--criteria links --external` fails for their
-  edit links until the owner pushes `main`.
+  adds included: it answers once the owner pushes `main` (Decision 11).
 - **Controls.** Every run first copies `dist/` and plants six broken links, one per copy (a missing
   asset, a missing page, a missing fragment on another page, a missing fragment on the page itself,
   a page's `.html` name, an unknown `?theme=`); each copy must fail with exactly its planted link and
@@ -1159,9 +1157,9 @@ holds the rest.
   as it reads the OS scheme, and the owner runs one more Safari pass with Reduce Motion on:
   `tests/owner-safari.sh reduced`.
 - **20. Live before femto's first npm publish** (2026-11-06). Production went live from `main` before
-  `@leoherzog/femto` was published, so the docs' jsDelivr and npm instructions for the alpha fail
-  until then. The owner chose no site change: the docs keep following femto's README (PLAN.md
-  Risks, femto is alpha and unpublished).
+  `@leoherzog/femto` was published, so the docs' jsDelivr and npm instructions for the alpha failed
+  until then. The owner chose no site change: the docs kept following femto's README. femto 3.0.0
+  was published on 2026-12-18 (PLAN.md Risks, A femto prerelease).
 - **23. The steady state** (2026-11-09). The conversion's scaffolding is retired, its record at tag
   `conversion-final`: the oracle, the parity harness and its modes, the divergence registry, the
   converter, the research, `PROMPT.md`, criteria 1 to 3 and the phases. The behavior suite, the

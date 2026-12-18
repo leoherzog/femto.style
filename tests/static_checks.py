@@ -216,7 +216,7 @@ Interpretations, where PLAN's wording leaves a choice:
   femto"; a negation before the mention, with no clause break or "but" between them). Other packages (@picocss/pico, wrangler) are listed,
   not judged.
   The prerelease part keys femto's prerelease wording to SOURCE's version: while it is a prerelease
-  (it has a "-"), Quick start keeps the paragraph that copies femto README's alpha note (it names
+  (it has a "-"), Quick start keeps the paragraph that copies femto README's prerelease note (it names
   "prereleases" and @<SOURCE's prerelease tag>, the tag of 3.0.0-alpha.1 being alpha) and its
   exact-version link, and no page names another prerelease tag; once it is a release, no dist page
   or script outside dist/vendor/ has any of PRERELEASE_WORDING (@alpha, @beta or @rc, "prerelease",
@@ -3342,7 +3342,7 @@ def package_checks(ctx: Context, r: Result, repo: Path | None, commit: str):
         except ValueError:
             name = None
         if name != FEMTO_PACKAGE:
-            r.fail(f"femto's package.json at {commit[:8]} names {name!r}, not {FEMTO_PACKAGE} (the owner's name for now): ask the owner")
+            r.fail(f"femto's package.json at {commit[:8]} names {name!r}, not {FEMTO_PACKAGE} (Decision 4): ask the owner")
         if git(repo, "cat-file", "-e", f"{commit}:composer.json").returncode == 0:
             r.note(f"femto at {commit[:8]} still has a composer.json, but the owner says femto has no Composer package")
     r.fails(f"{len(bad)} place(s) name femto's package other than {FEMTO_PACKAGE}, or a Composer package:", bad, "more")
@@ -3534,7 +3534,7 @@ def content_checks(ctx: Context, r: Result) -> None:
 
 # ---------------------------------------------------------------------------- criterion 13: prerelease wording
 
-# femto's prerelease wording, as Quick start copies it from femto README's alpha note: a prerelease
+# femto's prerelease wording, as Quick start copies it from femto README's prerelease note: a prerelease
 # dist-tag (@alpha, in prose or in a package URL), the word prerelease, a release still to come
 # ("until 3.0.0 is released", "before 3.0.0 ships"), the alpha as a thing to load ("load the alpha",
 # "a later alpha") and a prerelease version by its number ("3.0.0-beta.N").
@@ -3641,8 +3641,8 @@ def prerelease_checks(ctx: Context, r: Result, doc: Node, version: str) -> None:
     hits, stale = prerelease_wording(pieces, tag)
     if not tag:
         r.fails(f"{len(hits)} place(s) keep femto's prerelease wording, but SOURCE's version {version} is a release: delete the "
-                "prerelease note from site/docs/sections/quick-start.html and the 'Until it is released' paragraphs from "
-                f"theme-picker.html and migration.html, and reword {SKILL_SOURCE} and the evals' case.yaml, prompt.md and "
+                "prerelease note from site/docs/sections/quick-start.html and any other prerelease wording on the docs pages, "
+                f"and reword {SKILL_SOURCE} and the evals' case.yaml, prompt.md and "
                 "graders, wherever these are (README.md, When femto 3.0.0 is released):", list(dict.fromkeys(hits)), "more")
         if not hits:
             r.ok(f"SOURCE's version {version} is a release, and no page or script, nor the skill's {len(skill)} text files "
@@ -3657,7 +3657,7 @@ def prerelease_checks(ctx: Context, r: Result, doc: Node, version: str) -> None:
     pinned = f"{FEMTO_PACKAGE}@{version}" in quick.text()
     if not note:
         r.fail(f"SOURCE's version {version} is a prerelease, but Quick start has no paragraph naming prereleases and @{tag}: "
-               "keep femto README's alpha note in site/docs/sections/quick-start.html")
+               "keep femto README's prerelease note in site/docs/sections/quick-start.html")
     if not pinned:
         r.fail(f"Quick start does not name {FEMTO_PACKAGE}@{version}, the exact version to load while {version} is a "
                "prerelease (site/docs/sections/quick-start.html)")

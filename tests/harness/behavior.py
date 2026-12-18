@@ -599,7 +599,7 @@ class Page:
     def tab(self, shift=False, times=1):
         """Real Tab presses (Shift+Tab with shift). Safari's are Option+Tab: under its default setting
         ("Press Tab to highlight each item" off, which the harness never changes) plain Tab skips links
-        and buttons, and Option+Tab reaches them (p4-behavior-safari-light-1; harness.browsers' tab()
+        and buttons, and Option+Tab reaches them (an earlier Safari pass; harness.browsers' tab()
         does the same)."""
         from selenium.webdriver.common.action_chains import ActionChains
         from selenium.webdriver.common.keys import Keys
