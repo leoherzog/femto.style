@@ -25,6 +25,12 @@
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;link rel="stylesheet" href="dist/femto.min.css"&gt;</code></pre></div>
 </section>
 <section>
+  <h2>Agents</h2>
+  <p>femto's <a href="https://github.com/leoherzog/femto.style/tree/main/skills/femto">agent skill</a> teaches AI coding agents to write femto's semantic HTML, and has them read these docs before they write any. Install it with the skills CLI:</p>
+  <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-bash">npx skills add https://femto.style</code></pre></div>
+  <p>In Claude Code, run <code>/plugin marketplace add leoherzog/femto.style</code>, then <code>/plugin install femto@femto.style</code>. Agents can also read these docs as Markdown, one file per section, listed in <a href="/llms.txt">llms.txt</a>.</p>
+</section>
+<section>
   <h2>npm</h2>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-bash">npm install @leoherzog/femto</code></pre></div>
   <p>The <a href="https://www.npmjs.com/package/@leoherzog/femto">package</a>'s main file is <code>dist/femto.min.css</code>, and it exports every file in <code>css/</code> and <code>dist/</code> by its path, such as <code>@leoherzog/femto/css/themes/jade.css</code>. In a CSS file that a bundler processes, import it by those paths:</p>
