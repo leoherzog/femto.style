@@ -36,9 +36,19 @@
   <p>The <a href="https://www.npmjs.com/package/@leoherzog/femto">package</a>'s main file is <code>dist/femto.min.css</code>, and it exports every file in <code>css/</code> and <code>dist/</code> by its path, such as <code>@leoherzog/femto/css/themes/jade.css</code>. In a CSS file that a bundler processes, import it by those paths:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-css">@import "@leoherzog/femto";
 @import "@leoherzog/femto/css/themes/jade.css";</code></pre></div>
-  <p>A bundler that rewrites CSS for older browsers can break femto's <a href="#color-schemes">color schemes</a>. Vite 8's production build, for example, minifies CSS with Lightning CSS for browsers older than femto supports, and rewrites every <code>light-dark()</code> into variables that resolve once on <code>:root</code>, so <code>data-theme</code> on an element no longer changes its colors. Set the bundler's CSS targets to femto's <a href="#browser-support">minimum versions</a>, for example in <code>vite.config.js</code>:</p>
+  <p>A bundler that rewrites CSS for older browsers can break femto's <a href="#color-schemes">color schemes</a> and its <a href="#rtl">right-to-left</a> mirroring. Vite 8's production build, for example, minifies CSS with Lightning CSS for browsers older than femto supports. It rewrites <code>light-dark()</code> into variables that resolve once on <code>:root</code>, so <code>data-theme</code> on an element no longer changes its colors. It also rewrites <code>:dir(rtl)</code> into a list of <code>:lang()</code> language codes, so a <code>dir="rtl"</code> page whose <code>lang</code> is not one of those languages loses what femto mirrors with <code>:dir()</code>: the icons of fields and selects, the dropdown's chevron, and the direction of an indeterminate <code>&lt;progress&gt;</code>. Set the bundler's CSS targets to femto's <a href="#browser-support">minimum versions</a>, for example in <code>vite.config.js</code>:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-js">export default { build: { cssTarget: ["chrome125", "edge125", "firefox128", "safari17.5", "ios17.5"] } };</code></pre></div>
   <p><code>cssTarget</code> applies to all the CSS in the build, so Vite also stops rewriting your own CSS for older browsers, such as flattening nested rules.</p>
+  <p>With <code>css.transformer: "lightningcss"</code>, Vite also runs Lightning CSS over each CSS file before it minifies, in development too. That step ignores <code>build.cssTarget</code> and reads <code>css.lightningcss.targets</code>, whose default is also older than femto's minimum versions, so set both. <code>browserslistToTargets()</code> takes a <a href="https://github.com/browserslist/browserslist">browserslist</a> result, here femto's own list, so install <code>browserslist</code> too:</p>
+  <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-js">import browserslist from "browserslist";
+import { browserslistToTargets } from "lightningcss";
+
+const browsers = ["Chrome &gt;= 125", "ChromeAndroid &gt;= 125", "Edge &gt;= 125", "Firefox &gt;= 128", "FirefoxAndroid &gt;= 128", "Safari &gt;= 17.5", "iOS &gt;= 17.5", "Samsung &gt;= 27"];
+
+export default {
+  css: { transformer: "lightningcss", lightningcss: { targets: browserslistToTargets(browserslist(browsers)) } },
+  build: { cssTarget: ["chrome125", "edge125", "firefox128", "safari17.5", "ios17.5"] },
+};</code></pre></div>
   <p>List <code>ios17.5</code> as well as <code>safari17.5</code>: without it, Lightning CSS drops <code>-webkit-text-size-adjust</code>, the only form iOS Safari reads. Vite does not accept a Samsung Internet target, and <code>chrome125</code> covers Samsung Internet 27, which is built on Chromium 125.</p>
 </section>
 <section>

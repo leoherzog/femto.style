@@ -70,8 +70,14 @@
     <li>Custom properties: <code>--pico-primary</code> becomes <code>--femto-primary</code>, and every other <code>--pico-</code> name likewise.</li>
     <li>Color utility classes: <code>.pico-color-jade-500</code> becomes <code>.femto-color-jade-500</code>, and <code>.pico-background-*</code> becomes <code>.femto-background-*</code>.</li>
   </ul>
-  <p>Change file paths, URLs, and package names by the table above, not by find and replace. Data attributes keep their names: <code>data-theme</code>, <code>data-tooltip</code>, and <code>data-placement</code>.</p>
+  <p>Change file paths, URLs, and package names by the table above, not by find and replace. Data attributes keep their names: <code>data-theme</code>, <code>data-tooltip</code>, and <code>data-placement</code>. <code>data-tooltip</code> no longer names its element, though: see Tooltips and accessible names below.</p>
   <p>A library you cannot change may still read <code>--pico-*</code> names. Until it is updated, declare the names it reads on <code>:root</code>, after femto, such as <code>:root { --pico-primary: var(--femto-primary); }</code>. That serves the names a library reads, not the ones it sets.</p>
+</section>
+<section>
+  <h2>Tooltips and accessible names</h2>
+  <p>This is a breaking change. A tooltip's text is no longer part of its element's accessible name: the bubble's <code>content</code> is <code>attr(data-tooltip) / ""</code>, whose empty alternative text keeps it out. In Pico 2.1.1 the text counted, so an element with no other name, such as an icon-only button, was named by its tooltip. With femto such an element has no name, which fails WCAG 4.1.2. Give it <code>aria-label</code> or text of its own:</p>
+  <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;button data-tooltip="Delete" aria-label="Delete"&gt;...&lt;/button&gt;</code></pre></div>
+  <p>Screen readers no longer read a tooltip's text on any element, so a hint that matters belongs in the page's text (see <a href="#tooltip">Tooltip</a>). In return, an element whose label matches its tooltip is no longer announced twice.</p>
 </section>
 <section>
   <h2>Dropped builds</h2>
@@ -81,12 +87,15 @@
 
 @layer femto {
   :is(.not-femto, .not-femto *, #no-such-id) {
-    all: revert-layer;
-    box-sizing: border-box;
-    background-repeat: no-repeat;
+    &amp;, &amp;::before, &amp;::after, &amp;::marker, &amp;::placeholder, &amp;::file-selector-button, &amp;::backdrop {
+      all: revert-layer;
+      box-sizing: border-box;
+      background-repeat: no-repeat;
+    }
   }
 }</code></pre></div>
-  <p>The id matches nothing: it lifts the rule above femto's own rules, such as those on <code>input:not([type=checkbox], [type=radio])</code>. The last two lines keep what the conditional builds set on every element.</p>
+  <p>The id matches nothing: it lifts the rule above femto's own rules, such as those on <code>input:not([type=checkbox], [type=radio])</code>. The nested list rolls back the element and the pseudo-elements femto styles on it: without <code>::before</code> and <code>::after</code>, femto's tooltips, loading spinners, chevrons, and breadcrumb dividers would still show in that part. The last two lines keep what the conditional builds set on every element.</p>
+  <p>The rule leaves three things. Text selected in that part keeps femto's selection color. femto's few <code>!important</code> declarations still apply, such as those that stop animations for reduced motion. And femto's rules on vendor pseudo-elements, such as <code>::-webkit-slider-thumb</code> and <code>::-moz-range-thumb</code> on a range input, still apply: a browser drops a whole rule whose selector list has a pseudo-element it does not know, so roll each one back in a rule of its own, in the same layer, such as <code>:is(.not-femto, .not-femto *, #no-such-id)::-webkit-slider-thumb { all: revert-layer; }</code>.</p>
   <p>A shadow root that loads femto is not a drop-in for <code>.pico</code> either: its host takes femto's root background, text color, and font, its scheme follows the host's own <code>data-theme</code>, not the page's, and the page's rules no longer reach the content inside (see <a href="#shadow-roots">Shadow roots</a>).</p>
   <p>The classless builds (<code>pico.classless*.css</code> and <code>pico.fluid.classless*.css</code>), which made the <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> directly inside <code>&lt;body&gt;</code> containers on their own, are gone. Load femto and give those three a container class: <code>.container</code> for centered widths, or <code>.container-fluid</code> for the full width (see <a href="#container">Container</a>). A header, main, or footer nested in another element was never a container, so give it no class. The classless conditional builds (<code>pico.classless.conditional*.css</code> and <code>pico.fluid.classless.conditional*.css</code>) were scoped to <code>.pico</code> too: remove the class as for the conditional builds, and give the three a container class only if <code>.pico</code> was on <code>&lt;html&gt;</code>, the only place where they were containers.</p>
   <p>The classless builds' containers were <code>body &gt; header</code>, <code>body &gt; main</code>, and <code>body &gt; footer</code>, at specificity (0,0,2), so a later rule of yours on one of those selectors won. <code>.container</code> and <code>.container-fluid</code> are (0,1,0), and now win over it for width, side margins, and side padding, and <code>.container</code> for maximum width too. If your CSS sizes those elements, add the class to your selectors, such as <code>body &gt; main.container</code>, and compare the layout at every breakpoint.</p>
@@ -186,7 +195,7 @@
 <section>
   <h2>Supported browsers</h2>
   <p>Pico 2.1.1 supported every browser in browserslist's <code>defaults</code>. femto 3.0 supports the browsers in <a href="#browser-support">Browser support</a>, and drops the <code>-ms-</code> rules, <code>::-webkit-input-placeholder</code>, and <code>::-moz-list-bullet</code>. Browsers without <code>light-dark()</code> get only femto's light scheme and are not tested, so stay on Pico 2.1.1 if you need full support in them.</p>
-  <p>A bundler that rewrites CSS for older browsers breaks <code>data-theme</code> on elements. <a href="#quick-start">Quick start</a> shows the targets to set under npm, and they then apply to your own CSS too.</p>
+  <p>A bundler that rewrites CSS for older browsers breaks <code>data-theme</code> on elements and femto's right-to-left mirroring. <a href="#quick-start">Quick start</a> shows the targets to set under npm, and they then apply to your own CSS too.</p>
 </section>
 <section>
   <h2>Other changes</h2>
@@ -198,7 +207,6 @@
     <li>Two of those fixes show on many pages. <code>&lt;small&gt;</code> text is 0.875em of the text around it, where 2.1.1 left it at the browser's <code>smaller</code>. A list nested in another list starts a quarter of the typography spacing below its item and has no bottom margin, where 2.1.1 gave it no top margin and a full bottom one. To keep 2.1.1's rendering, add <code>small { font-size: smaller; }</code> or <code>:where(dl, ol, ul) :is(dl, ol, ul) { margin-top: 0; margin-bottom: var(--femto-typography-spacing-vertical); }</code> after femto.</li>
     <li>The focus ring of <code>role="group"</code> and <code>role="search"</code> inside a <code>data-theme</code> element follows that element's scheme.</li>
     <li>With <code>no-transitions.css</code>, <code>--femto-transition</code> is <code>0s</code> (2.1.1 kept <code>0.2s ease-in-out</code>; see <a href="#options">Options</a>), so your own rules that read it stop animating too, and the group focus ring no longer fades.</li>
-    <li>Screen readers no longer read a tooltip's text, which is not part of its element's accessible name. An element named only by its tooltip, such as an icon-only button, needs <code>aria-label</code> or text of its own, and a hint that matters belongs in the page's text.</li>
     <li>One other new token: <code>--femto-grid-template-columns</code> (see <a href="#grid">Grid</a>).</li>
     <li>The accordion and dropdown chevrons and the loading spinner are CSS masks. On filled buttons they take the button's text color. Your own <code>background-image</code> on them now shows only through the mask's shape, and a <code>filter</code> of yours still applies, over the new color: remove both, and set <code>mask</code> and <code>background-color</code> instead. A <code>--femto-icon-chevron</code> or <code>--femto-icon-loading</code> of your own sets only the shape of these icons, and the colors in its SVG are ignored, except in a select's chevron, which is still a background image. Color a mask icon with <code>background-color</code>, in a rule at least as specific as femto's, such as <code>[aria-busy=true]:not(input, select, textarea, html, form)::before</code>. On a busy button that is not <code>.outline</code>, a femto rule at specificity (0,3,2) sets the spinner to <code>currentColor</code>, and on a <code>role="button"</code> summary that is not <code>.outline</code>, one at (0,2,3) sets the chevron to it, so a <code>background-color</code> of your own there needs a rule at least that specific, after femto.</li>
     <li>If your build ran rtlcss or postcss-rtlcss over Pico, keep femto out of it. femto mirrors itself in right-to-left text (see <a href="#rtl">RTL</a>), and a tool that flips its rules again puts the select, search, and validation icons on the text's side of the field.</li>
