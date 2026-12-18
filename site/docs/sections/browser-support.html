@@ -36,23 +36,29 @@
   <p>Each is at or above what Baseline Widely Available maps to on that date; Safari 17.5 is the first Safari with <code>light-dark()</code>. femto is tested in recent Chrome, Firefox, and Safari, not in these versions.</p>
 </section>
 <section>
-  <h2>Prefixed and ignored features</h2>
-  <p>A few features femto uses are missing or partial in some of these versions, and each is either covered by a vendor-prefixed form or ignored harmlessly:</p>
-  <ul>
-    <li>Safari 17.5 reads <code>backdrop-filter</code> and <code>user-select</code> only with their <code>-webkit-</code> prefix, and iOS Safari reads <code>text-size-adjust</code> only that way.</li>
-    <li>Browsers that lack <code>resize</code>, <code>::selection</code>, the <code>ui-monospace</code> font, <code>forced-color-adjust</code>, <code>overscroll-behavior</code>, or some <code>cursor</code> keywords ignore them.</li>
-    <li><code>accent-color</code>, partial in some, has no visible effect on femto's own controls.</li>
-  </ul>
-  <p>femto also has vendor-only rules, such as <code>-webkit-tap-highlight-color</code> and the <code>::-webkit-</code> and <code>::-moz-</code> form control pseudo-elements, which other browsers ignore.</p>
-  <p>One feature becomes Widely Available after that date: the tooltip's <code>content: attr(data-tooltip) / ""</code>, whose empty alternative text keeps the tooltip out of its element's accessible name (see <a href="#tooltip">Tooltip</a>). It became Baseline on 2024-07-09 and is Widely Available on 2027-01-09. Every minimum version above supports it. Browsers that do not, such as Firefox before 128 and Safari before 17.4, read the plain <code>content: attr(data-tooltip)</code> before it, so they show the tooltip and count its text in the name.</p>
-</section>
-<section>
-  <h2>How femto checks its CSS</h2>
-  <p>femto's lint (<code>npm run lint</code>) checks every file in <code>css/</code> against Baseline, with the <code>use-baseline</code> rule of @eslint/css and web-features 3.42.0 (October 2026). It does not check custom property values, where <code>light-dark()</code> and the font stacks live, values nested inside other functions, the alternative text of <code>content</code>, vendor-prefixed names, or browser versions. Its exceptions are explained in <a href="https://github.com/leoherzog/femto/blob/{{commit}}/eslint.config.mjs"><code>eslint.config.mjs</code></a>.</p>
-</section>
-<section>
   <h2>Older browsers</h2>
   <p>Browsers without <code>light-dark()</code> (Chrome and Edge before 123, Firefox before 120, Safari before 17.5, and Samsung Internet before 27) get femto's light scheme only. They ignore a dark system setting and <code>data-theme="dark"</code>, on the page, on an element, or on a shadow host, and the browser's own controls stay light unless your own CSS sets <code>color-scheme: dark</code>, which femto's colors do not follow there.</p>
   <p>Themes, plain overrides, and <code>--femto-light-*</code> overrides apply in them, but an override of your own written with <code>light-dark()</code> fails where it is used (see <a href="#css-variables">CSS variables</a>). These browsers are below femto's minimum versions, and femto is not tested in them.</p>
-  <p>Tools that rewrite <code>light-dark()</code> for those browsers cause a narrower break in supported ones: <code>data-theme</code> on an element stops changing its colors. To keep a bundler from doing that, set its CSS targets as <a href="#quick-start">Quick start</a> shows under npm.</p>
+  <p>A bundler that rewrites <code>light-dark()</code> for those browsers breaks <code>data-theme</code> on elements in supported ones too: set its CSS targets as <a href="#quick-start">Quick start</a> shows under npm.</p>
+</section>
+<section>
+  <h2>Exceptions and checks</h2>
+  <details>
+    <summary>Prefixed and ignored features</summary>
+    <p>A few features femto uses are missing or partial in some of these versions, and each is either covered by a vendor-prefixed form or ignored harmlessly:</p>
+    <ul>
+      <li>Safari 17.5 reads <code>backdrop-filter</code> and <code>user-select</code> only with their <code>-webkit-</code> prefix, and iOS Safari reads <code>text-size-adjust</code> only that way.</li>
+      <li>Browsers that lack <code>resize</code>, <code>::selection</code>, the <code>ui-monospace</code> font, <code>forced-color-adjust</code>, <code>overscroll-behavior</code>, or some <code>cursor</code> keywords ignore them.</li>
+      <li><code>accent-color</code>, partial in some, has no visible effect on femto's own controls.</li>
+    </ul>
+    <p>femto also has vendor-only rules, such as <code>-webkit-tap-highlight-color</code> and the <code>::-webkit-</code> and <code>::-moz-</code> form control pseudo-elements, which other browsers ignore.</p>
+  </details>
+  <details>
+    <summary>The tooltip's alternative text</summary>
+    <p>One feature becomes Widely Available after that date: the tooltip's <code>content: attr(data-tooltip) / ""</code>, whose empty alternative text keeps the tooltip out of its element's accessible name (see <a href="#tooltip">Tooltip</a>). It became Baseline on 2024-07-09 and is Widely Available on 2027-01-09. Every minimum version above supports it. Browsers that do not, such as Firefox before 128 and Safari before 17.4, read the plain <code>content: attr(data-tooltip)</code> before it, so they show the tooltip and count its text in the name.</p>
+  </details>
+  <details>
+    <summary>How femto checks its CSS</summary>
+    <p>femto's lint (<code>npm run lint</code>) checks every file in <code>css/</code> against Baseline, with the <code>use-baseline</code> rule of @eslint/css and web-features 3.42.0 (October 2026). It does not check custom property values, where <code>light-dark()</code> and the font stacks live, values nested inside other functions, the alternative text of <code>content</code>, vendor-prefixed names, or browser versions. Its exceptions are explained in <a href="https://github.com/leoherzog/femto/blob/{{commit}}/eslint.config.mjs"><code>eslint.config.mjs</code></a>.</p>
+  </details>
 </section>

@@ -2,7 +2,8 @@
 // sections and writes the files it returns: one per section, an index of them and all of them joined.
 // It reads only the markup the section files use, and fails the build on an element it has no rule for.
 //
-// A section's prose, headings, lists, tables and code samples are kept. Its live examples (<article>)
+// A section's prose, headings, lists, tables and code samples are kept, and so is what its closed
+// <details> notes hold, under their summaries as bold lines. Its live examples (<article>)
 // leave only their code samples, and the controls that need the site's scripts leave nothing.
 
 const VOID = new Set(["br", "hr", "img", "input", "source", "track", "wbr"]);
@@ -91,11 +92,18 @@ export function markdown({ categories, origin, description, unesc, fail }) {
     const flush = () => { const line = tidy(text.join("")); text = []; if (line) out.push(line); };
     for (const c of n.children) {
       const tag = c.tag;
-      if (typeof c === "string" || !/^(article|blockquote|h[1-6]|hr|ol|p|pre|table|ul)$/.test(tag) && !CONTAINERS.has(tag) && !DROPPED.has(tag)) { text.push(inline(c)); continue; }
+      if (typeof c === "string" || !/^(article|blockquote|details|h[1-6]|hr|ol|p|pre|table|ul)$/.test(tag) && !CONTAINERS.has(tag) && !DROPPED.has(tag)) { text.push(inline(c)); continue; }
       flush();
       if (DROPPED.has(tag) || "data-palette-help" in c.attrs || "data-color-modal" in c.attrs || tag === "p" && c.attrs.class === "chapter") continue;
       if (tag === "article") for (const code of find(c, language)) out.push(fence(language(code), raw(code)));
       else if (CONTAINERS.has(tag)) blocks(c, out);
+      else if (tag === "details") {
+        // A closed note in the prose: its summary is a bold line, and everything in it is kept.
+        const summary = c.children.find((k) => k.tag === "summary") ?? fail(`${where}: a <details> has no <summary>`);
+        const line = tidy(summary.children.map((k) => inline(k)).join("")).replace(/\n/g, " ");
+        out.push(`**${line}**`);
+        blocks({ children: c.children.filter((k) => k !== summary) }, out);
+      }
       else if (tag === "hr") out.push("---");
       else if (tag === "pre") { const code = c.children.find((k) => k.tag === "code"); out.push(fence(code && language(code) || "", raw(c))); }
       else if (tag === "table") table(c, out);

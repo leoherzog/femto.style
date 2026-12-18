@@ -56,12 +56,16 @@
 </section>
 <section>
   <h2>How it works</h2>
-  <p>Every color token is declared once, on <code>:root</code> and <code>:host</code>. A token that femto or a theme gives a light and a dark value takes them from a pair of tokens of its own: <code>--femto-primary</code> is <code>light-dark(var(--femto-light-primary), var(--femto-dark-primary))</code>. Other color tokens have no pair: those with one value, such as <code>--femto-primary-background</code>, and those set from another token, such as <code>--femto-primary-hover-underline</code>, which follows <code>--femto-primary-hover</code> in each scheme. <code>--femto-box-shadow</code> uses <code>light-dark()</code> in each of its layers. <code>data-theme</code> sets <code>color-scheme</code>, which picks between the two values, plus the form validation icons, which <code>light-dark()</code> cannot carry. So:</p>
+  <p>Every color token is declared once, on <code>:root</code> and <code>:host</code>. A token with a light and a dark value takes them from a pair of tokens of its own, such as <code>--femto-light-primary</code> and <code>--femto-dark-primary</code> for <code>--femto-primary</code>, and <code>data-theme</code> sets <code>color-scheme</code>, which picks between the two. So:</p>
   <ul>
     <li>An element that carries <code>data-theme</code> itself, such as a button, heading, or form field, keeps its own colors in that scheme.</li>
     <li>Your own color overrides on <code>:root</code>, loaded after femto, apply inside every <code>data-theme</code> element. Set a token's pair to give each scheme its own value, or one of the two to change one scheme. A plain value of the token itself, such as <code>--femto-primary: #c00</code>, applies in both schemes, in place of its pair.</li>
     <li><code>data-theme="dark"</code> on a web component's host makes its shadow root dark when the component loads femto there. See <a href="#shadow-roots">Shadow roots</a>.</li>
   </ul>
+  <details>
+    <summary>Pairs and <code>light-dark()</code></summary>
+    <p>A token that femto or a theme gives a light and a dark value combines its pair with <code>light-dark()</code>: <code>--femto-primary</code> is <code>light-dark(var(--femto-light-primary), var(--femto-dark-primary))</code>. Other color tokens have no pair: those with one value, such as <code>--femto-primary-background</code>, and those set from another token, such as <code>--femto-primary-hover-underline</code>, which follows <code>--femto-primary-hover</code> in each scheme. <code>--femto-box-shadow</code> uses <code>light-dark()</code> in each of its layers. <code>data-theme</code> also switches the form validation icons, which <code>light-dark()</code> cannot carry.</p>
+  </details>
   <p>For example, this override gives the page a background of your own in each scheme:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-css">:root {
   --femto-light-background-color: #fffdf7;
