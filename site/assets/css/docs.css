@@ -338,6 +338,44 @@ main > aside#documentation-menu header button > span[role=img] {
   overflow-wrap: anywhere;
 }
 
+/* A section's notes, the accordions in its text such as Quick start's "Vite and Lightning CSS":
+   femto's accordion in a frame, its summary a bar in femto's code background, so a closed note does
+   not read as one more line of text, and an open one shows where it ends. Its content stays on the
+   page's background, where its code keeps its own. The child combinators leave out the accordions
+   and dropdowns of the live examples, each in an <article>, and the menu's. An open note's summary
+   keeps femto's text color: the muted one femto gives it is 4.39:1 on the bar in the dark scheme */
+#content > section > section > details {
+  --femto-accordion-open-summary-color: var(--femto-color);
+  padding-inline: var(--femto-spacing);
+  border: var(--femto-border-width) solid var(--femto-muted-border-color);
+  border-radius: var(--femto-border-radius);
+}
+
+/* The bar reaches the frame's edges, and all of it opens and closes the note */
+#content > section > section > details > summary {
+  margin-inline: calc(var(--femto-spacing) * -1);
+  padding: var(--femto-spacing);
+  border-radius: inherit;
+  background-color: var(--femto-code-background-color);
+}
+
+#content > section > section > details[open] > summary {
+  border-bottom: var(--femto-border-width) solid var(--femto-muted-border-color);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Code in a summary has the bar for its background, so it drops the padding of femto's own, which
+   would make its bar taller than the others */
+#content > section > section > details > summary > code {
+  padding: 0;
+}
+
+/* femto's focus outline, on the bar's edge: the bar's padding already sets it off from the text */
+#content > section > section > details > summary:focus-visible {
+  outline-offset: 0;
+}
+
 /**
  * Sections: each rule scoped to the section whose h1 has that id. The :where() keeps the :has() out
  * of each selector's weight, and #content outweighs femto's selectors
