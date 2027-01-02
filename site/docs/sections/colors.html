@@ -4,8 +4,8 @@
   <p><code>femto.colors.css</code> holds the palette of femto's 20 theme colors, in 19 shades each, as custom properties and utility classes.</p>
 </hgroup>
 <section>
-  <p data-palette-help>Choose a color or a shade to see its values and names. On the keyboard, Tab moves between the colors and the arrow keys between the shades, here and in the dialog.</p>
-  <p>On 31 shades, such as azure-450, the <code>.femto-background-*</code> class sets white text with a contrast below 4.5:1. Their swatches and the color dialog show black text instead.</p>
+  <p data-palette-help>Choose a color or a shade to see its values and names. On the keyboard, Tab moves between the colors, and Left and Right between the shades. In the dialog, Left and Right change the shade, and Up and Down the color.</p>
+  <p>On 31 shades, the <code>.femto-background-*</code> class sets white text with a contrast below 4.5:1: cyan and jade 350 to 500; azure 400 to 500; green and lime 400 and 450; fuchsia 450 and 500; amber, orange, pink, pumpkin, red, and yellow 450; and blue, grey, indigo, purple, sand, slate, violet, and zinc 500. Set <code>color: var(--femto-color-dark)</code> on those, as this site's palette does.</p>
 </section>
 <section class="color-families" data-color-modal>
   <div class="family">
@@ -493,7 +493,7 @@
   <h2>Usage</h2>
   <p><code>femto.colors.css</code> is a standalone file that works with or without femto. Link it in your page's <code>&lt;head&gt;</code>:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@leoherzog/femto@3/dist/femto.colors.min.css"&gt;</code></pre></div>
-  <p>Use <code>dist/femto.colors.min.css</code> (about 78 KB, 7 KB gzipped, and under 5 KB with Brotli), <code>dist/femto.colors.css</code>, or the source, <code>css/femto.colors.css</code>.</p>
+  <p><code>dist/femto.colors.min.css</code> is about 78 KB, 7 KB gzipped, and under 5 KB with Brotli. To read the palette, open <code>dist/femto.colors.css</code>.</p>
   <p>In HTML, use the classes:</p>
   <article aria-label="Color utilities example">
     <h2 class="femto-color-jade-500">Jade heading</h2>
@@ -531,7 +531,7 @@
         </tr>
         <tr>
           <td><code>--femto-color-&lt;color&gt;</code>, <code>.femto-color-&lt;color&gt;</code>, <code>.femto-background-&lt;color&gt;</code></td>
-          <td>The unshaded names for one of the color's shades, such as <code>--femto-color-jade</code> for jade-550. The large swatch at the top of each color above shows that shade.</td>
+          <td>The unshaded names for one of the color's shades, such as <code>--femto-color-jade</code> for jade-550</td>
         </tr>
         <tr>
           <td><code>--femto-color-light</code>, <code>--femto-color-dark</code></td>

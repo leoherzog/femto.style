@@ -1,11 +1,10 @@
 <hgroup>
   <p class="chapter">Reference</p>
   <h1 id="tokens">Tokens</h1>
-  <p>Every custom property femto declares, but the light and dark pairs, under the section that shows it: what it sets, and whether it has a pair.</p>
+  <p>Every custom property femto declares, except the light and dark pairs: what it sets, and whether it has a pair.</p>
 </hgroup>
 <section>
-  <p>femto declares 149 tokens on <code>:root</code> and <code>:host</code> or on the elements that use them, and a light and a dark token for each of the 58 with a pair: 265 custom properties in all. Set one in your own CSS, as <a href="#css-variables">CSS variables</a> shows. Where a row says "set on" or "set per", femto sets the token on those elements, so a value on <code>:root</code> does not reach them: set it on the elements.</p>
-  <p>Each of the 58 tokens with a pair takes its light and dark values from two tokens of its own, such as <code>--femto-light-primary</code> and <code>--femto-dark-primary</code> for <code>--femto-primary</code> (see <a href="#color-schemes">Color schemes</a>).</p>
+  <p>femto declares 149 tokens on <code>:root</code> and <code>:host</code> or on the elements that use them, and a light and a dark token, such as <code>--femto-light-primary</code> and <code>--femto-dark-primary</code>, for each of the 58 with a <a href="#color-schemes">pair</a>: 265 custom properties in all. Set one in your own CSS, as <a href="#css-variables">CSS variables</a> shows. Where a row says "set on" or "set per", femto sets the token on those elements, so a value on <code>:root</code> does not reach them: set it on the elements.</p>
   <!-- [html-validate-disable-next prefer-native-element -- a named, focusable scroll container: a div with role="region", since a section element would add femto's section margin] -->
   <div class="overflow-auto" tabindex="0" role="region" aria-label="Tokens">
     <table>
@@ -316,7 +315,7 @@
         </tr>
         <tr>
           <td><code>--femto-secondary-underline</code><br>
-            The link underline</td>
+            The <code>.secondary</code> link underline</td>
           <td>Yes</td>
         </tr>
         <tr>
@@ -326,7 +325,7 @@
         </tr>
         <tr>
           <td><code>--femto-secondary-hover-underline</code><br>
-            The link underline on hover and focus</td>
+            The <code>.secondary</code> link underline on hover and focus</td>
           <td>No</td>
         </tr>
         <tr>
@@ -336,7 +335,7 @@
         </tr>
         <tr>
           <td><code>--femto-contrast-underline</code><br>
-            The link underline</td>
+            The <code>.contrast</code> link underline</td>
           <td>Yes</td>
         </tr>
         <tr>
@@ -346,7 +345,7 @@
         </tr>
         <tr>
           <td><code>--femto-contrast-hover-underline</code><br>
-            The link underline on hover and focus</td>
+            The <code>.contrast</code> link underline on hover and focus</td>
           <td>Yes</td>
         </tr>
       </tbody>
@@ -401,62 +400,62 @@
         </tr>
         <tr>
           <td><code>--femto-secondary-background</code><br>
-            The button background; also a range thumb</td>
+            The <code>.secondary</code> button background; also a range thumb</td>
           <td>No</td>
         </tr>
         <tr>
           <td><code>--femto-secondary-border</code><br>
-            The button border</td>
+            The <code>.secondary</code> button border</td>
           <td>No</td>
         </tr>
         <tr>
           <td><code>--femto-secondary-hover-background</code><br>
-            The button background on hover and focus; also the file button's</td>
+            The <code>.secondary</code> button background on hover and focus; also the file button's</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-secondary-hover-border</code><br>
-            The button border on hover and focus</td>
+            The <code>.secondary</code> button border on hover and focus</td>
           <td>No</td>
         </tr>
         <tr>
           <td><code>--femto-secondary-focus</code><br>
-            The focus ring</td>
+            The <code>.secondary</code> focus ring</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-secondary-inverse</code><br>
-            The button text</td>
+            The <code>.secondary</code> button text</td>
           <td>No</td>
         </tr>
         <tr>
           <td><code>--femto-contrast-background</code><br>
-            The button background; also the tooltip</td>
+            The <code>.contrast</code> button background; also the tooltip</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-contrast-border</code><br>
-            The button border</td>
+            The <code>.contrast</code> button border</td>
           <td>No</td>
         </tr>
         <tr>
           <td><code>--femto-contrast-hover-background</code><br>
-            The button background on hover and focus</td>
+            The <code>.contrast</code> button background on hover and focus</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-contrast-hover-border</code><br>
-            The button border on hover and focus</td>
+            The <code>.contrast</code> button border on hover and focus</td>
           <td>No</td>
         </tr>
         <tr>
           <td><code>--femto-contrast-focus</code><br>
-            The focus ring</td>
+            The <code>.contrast</code> focus ring</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-contrast-inverse</code><br>
-            The button text; also the tooltip's</td>
+            The <code>.contrast</code> button text; also the tooltip's</td>
           <td>Yes</td>
         </tr>
         <tr>
@@ -501,7 +500,7 @@
         </tr>
         <tr>
           <td><code>--femto-code-color</code><br>
-            Their text</td>
+            The text of <code>pre</code>, <code>code</code>, and <code>samp</code></td>
           <td>Yes</td>
         </tr>
         <tr>
@@ -581,12 +580,12 @@
         </tr>
         <tr>
           <td><code>--femto-form-element-invalid-active-border-color</code><br>
-            That border on focus</td>
+            The invalid field's border on focus</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-form-element-invalid-focus-color</code><br>
-            That field's focus ring</td>
+            The invalid field's focus ring</td>
           <td>No</td>
         </tr>
         <tr>
@@ -596,12 +595,12 @@
         </tr>
         <tr>
           <td><code>--femto-form-element-valid-active-border-color</code><br>
-            That border on focus</td>
+            The valid field's border on focus</td>
           <td>Yes</td>
         </tr>
         <tr>
           <td><code>--femto-form-element-valid-focus-color</code><br>
-            That field's focus ring</td>
+            The valid field's focus ring</td>
           <td>No</td>
         </tr>
         <tr>
@@ -636,7 +635,7 @@
         </tr>
         <tr>
           <td><code>--femto-icon-position</code><br>
-            That icon's distance from the end, set on it</td>
+            The distance of a date or time input's icon from the end, set on it</td>
           <td>No</td>
         </tr>
       </tbody>
@@ -741,7 +740,7 @@
         </tr>
         <tr>
           <td><code>--femto-accordion-border-color</code><br>
-            Read by no module</td>
+            No effect: no module reads it</td>
           <td>No</td>
         </tr>
         <tr>
@@ -821,7 +820,7 @@
         </tr>
         <tr>
           <td><code>--femto-loading-spinner-opacity</code><br>
-            Read by no module</td>
+            No effect: no module reads it</td>
           <td>No</td>
         </tr>
       </tbody>

@@ -16,7 +16,7 @@ This skill is not the reference: the few names in it are examples. femto publish
 
 Semantic HTML means choosing each element for what the content is, not for how it should look. The page's regions are `<header>`, `<nav>`, `<main>` and `<footer>`. A self-contained piece of content is an `<article>`, something that opens and closes is a `<details>` with a `<summary>`, a modal is a `<dialog>`, and a field is a `<label>` with its control. Browsers, search engines and assistive technology read those same elements, so markup that means the right thing also works for them.
 
-femto rewards that choice. An `<article>` is a card and a `<details>` is an accordion, with nothing added, and a `<dialog>` holding an `<article>` is a modal that your script opens. Markup that only describes looks gets nothing: `<div class="card">` is an unstyled box.
+An `<article>` is a card and a `<details>` is an accordion, with nothing added, and a `<dialog>` holding an `<article>` is a modal that your script opens. Markup that only describes looks gets nothing: `<div class="card">` is an unstyled box.
 
 ## Recommendations
 
@@ -52,11 +52,11 @@ Links inside a section are absolute. A link of the form `https://femto.style/doc
 
 - [Quick start](https://femto.style/docs/quick-start.md): the link, the install command and a starter page. Its npm part has the fix for colors or `data-theme` that break only in a production build, where a bundler has rewritten femto's `light-dark()` colors for older browsers.
 - [Elements](https://femto.style/docs/elements.md): what femto does to each HTML element, with a link to its section.
-- [Classes and attributes](https://femto.style/docs/classes.md): the classes and attributes femto reads, but for `data-theme`, the modal's state classes and the color utility classes, which the Color schemes, Modal and Colors sections hold.
+- [Classes and attributes](https://femto.style/docs/classes.md): the classes and attributes femto reads, except `data-theme`, the modal's state classes and the color utility classes, which are in the Color schemes, Modal and Colors sections.
 - [Tokens](https://femto.style/docs/tokens.md): each token, what it sets, and whether it has a light and dark pair. It leaves out the pairs' own names and the palette, which [CSS variables](https://femto.style/docs/css-variables.md) and [Colors](https://femto.style/docs/colors.md) describe.
 - [Migrating from Pico](https://femto.style/docs/migration.md): every change from Pico CSS 2.
 
-Whole-page examples are at [femto.style/examples](https://femto.style/examples): one large HTML page, each example a `<section>` with an id. A docs link to `/examples#<id>` names one of them, so print only that one:
+Examples of widgets, forms and pages are at [femto.style/examples](https://femto.style/examples): one large HTML page, each example a `<section>` with an id. A docs link to `/examples#<id>` names one of them, so print only that one:
 
 ```sh
 curl -fsSL https://femto.style/examples | sed -n '/id="pricing"/,/<section class="example"/p'
@@ -79,6 +79,6 @@ Read the README and CSS in the installed package: `dist/femto.css` and `dist/fem
 
 Search the femto CSS the project loads for every femto class and `--femto-*` name you wrote. A name absent from the CSS is wrong. A name absent from the docs' Tokens section may still be valid, since that section leaves some out.
 
-Request every femto URL you linked and confirm it answers with CSS. A stylesheet that answers 404 leaves the page unstyled, with no error: check the version and the file path in the URL against the docs, and `npm view @leoherzog/femto dist-tags` for the published versions.
+Request every femto URL you linked and confirm it answers with CSS. A stylesheet that answers 404 leaves the page unstyled: check the version and the file path in the URL against the docs, and `npm view @leoherzog/femto dist-tags` for the published versions.
 
 If you can open the page in a browser, look at it in both color schemes.

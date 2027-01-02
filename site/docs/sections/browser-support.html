@@ -1,10 +1,10 @@
 <hgroup>
   <p class="chapter">Reference</p>
   <h1 id="browser-support">Browser support</h1>
-  <p>femto targets Baseline Widely Available as of 2026-11-17: Chrome and Edge 125, Firefox 128, Safari 17.5, and Samsung Internet 27.</p>
+  <p>femto targets <a href="https://web.dev/baseline">Baseline Widely Available</a> as of 2026-11-17: Chrome and Edge 125, Firefox 128, Safari 17.5, and Samsung Internet 27.</p>
 </hgroup>
 <section>
-  <p>That is the day <code>round()</code>, the last feature femto relies on, became Widely Available. The minimum versions are:</p>
+  <p>A feature is Widely Available once every major browser has had it for 30 months, as <code>round()</code> had on that day. The minimum versions are:</p>
   <div class="overflow-auto">
     <table class="striped">
       <thead>
@@ -59,6 +59,6 @@
   </details>
   <details>
     <summary>How femto checks its CSS</summary>
-    <p>femto's lint (<code>npm run lint</code>) checks every file in <code>css/</code> against Baseline, with the <code>use-baseline</code> rule of @eslint/css and web-features 3.42.0 (October 2026). It does not check custom property values, where <code>light-dark()</code> and the font stacks live, values nested inside other functions, the alternative text of <code>content</code>, vendor-prefixed names, or browser versions. Its exceptions are explained in <a href="https://github.com/leoherzog/femto/blob/{{commit}}/eslint.config.mjs"><code>eslint.config.mjs</code></a>.</p>
+    <p>femto's lint (<code>npm run lint</code>) checks every file in <code>css/</code> against Baseline, with the <code>use-baseline</code> rule of @eslint/css and web-features 3.42.0 (October 2026). It does not check custom property values, where <code>light-dark()</code> and the font stacks are, values nested inside other functions, the alternative text of <code>content</code>, vendor-prefixed names, or browser versions. Its exceptions are explained in <a href="https://github.com/leoherzog/femto/blob/{{commit}}/eslint.config.mjs"><code>eslint.config.mjs</code></a>.</p>
   </details>
 </section>

@@ -303,7 +303,6 @@ main > aside#documentation-menu header button > span[role=img] {
    column, Typography's rem switch, the Modal demo, the Colors palette's help, whose dialog does
    not open, and the Theme picker's swatches, links whose ?theme= only a head script applies */
 @media (scripting: none), print {
-  main > #content p:has(+ article > button[data-scheme-switcher]),
   main > #content article:has(> button[data-scheme-switcher]),
   section[data-grid-example] > .grid:has(> button),
   section[data-font-size-demo] p:has(> label > input[name=toggle-font-size-in-rem]),

@@ -1,19 +1,8 @@
 <hgroup>
   <p class="chapter">Getting started</p>
   <h1 id="quick-start">Quick start</h1>
-  <p><a href="https://web.dev/learn/html/semantic-html/">Semantic HTML</a> made beautiful: link one stylesheet and plain HTML looks clean and readable, with no classes needed. femto builds on <a href="https://picocss.com">Pico CSS</a>.</p>
+  <p>femto is a CSS framework, derived from <a href="https://picocss.com">Pico CSS</a>, that styles <a href="https://web.dev/learn/html/semantic-html/">semantic HTML</a> with no classes needed. Load it from a CDN, a download, or npm.</p>
 </hgroup>
-<section>
-  <p>Compared to Pico CSS, femto:</p>
-  <ul>
-    <li>Uses plain CSS, with modules joined by <code>@import</code>, instead of Sass</li>
-    <li>Uses CSS variables for <a href="#themes">theme colors</a>, one small file per color, instead of a compiled copy of the library for each</li>
-    <li>Uses add-on files instead of Sass variables for its <a href="#options">options</a></li>
-    <li>Uses CSS's <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"><code>light-dark()</code></a> for the light and dark color schemes</li>
-    <li>Drops the rarely used classless, fluid classless, and conditional builds</li>
-  </ul>
-  <p>For every change, see <a href="#migration">Migrating from Pico</a>.</p>
-</section>
 <section>
   <h2>From a CDN</h2>
   <p>Link femto from <a href="https://www.jsdelivr.com/package/npm/@leoherzog/femto">jsDelivr</a> in the <code>&lt;head&gt;</code> of your page:</p>
@@ -23,12 +12,6 @@
   <h2>Download</h2>
   <p><a href="https://github.com/leoherzog/femto/archive/{{commit}}.zip">Download femto</a> and link <code>dist/femto.min.css</code>:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;link rel="stylesheet" href="dist/femto.min.css"&gt;</code></pre></div>
-</section>
-<section>
-  <h2>Agents</h2>
-  <p>femto's <a href="https://github.com/leoherzog/femto.style/tree/main/skills/femto">agent skill</a> teaches AI coding agents to write femto's semantic HTML, and has them read these docs before they write any. Install it with the skills CLI:</p>
-  <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-bash">npx skills add https://femto.style</code></pre></div>
-  <p>In Claude Code, run <code>/plugin marketplace add leoherzog/femto.style</code>, then <code>/plugin install femto@femto.style</code>. Agents can also read these docs as Markdown, one file per section, listed in <a href="/llms.txt">llms.txt</a>.</p>
 </section>
 <section>
   <h2>npm</h2>
@@ -56,6 +39,12 @@ export default {
   </details>
 </section>
 <section>
+  <h2>Agents</h2>
+  <p>femto's <a href="https://github.com/leoherzog/femto.style/tree/main/skills/femto">agent skill</a> teaches AI coding agents to write femto's semantic HTML, and has them read these docs before they write any. Install it with the skills CLI:</p>
+  <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-bash">npx skills add https://femto.style</code></pre></div>
+  <p>In Claude Code, run <code>/plugin marketplace add leoherzog/femto.style</code>, then <code>/plugin install femto@femto.style</code>. Agents can also read these docs as Markdown, one file per section, listed in <a href="/llms.txt">llms.txt</a>.</p>
+</section>
+<section>
   <h2>Starter template</h2>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;!doctype html&gt;
 &lt;html lang="en"&gt;
@@ -74,4 +63,15 @@ export default {
 &lt;/html&gt;</code></pre></div>
   <p>To add a theme color or options, let the <a href="#theme-picker">Theme picker</a> write the links, or see <a href="#themes">Themes</a> and <a href="#options">Options</a>.</p>
   <p>For whole pages, see the <a href="/examples">examples</a>.</p>
+</section>
+<section>
+  <h2>Compared to Pico CSS</h2>
+  <ul>
+    <li>Plain CSS, with modules joined by <code>@import</code>, replaces Sass</li>
+    <li>Each <a href="#themes">theme color</a> is one small file instead of a compiled copy of the library</li>
+    <li>Each <a href="#options">option</a> is a file instead of a Sass variable</li>
+    <li>CSS's <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark"><code>light-dark()</code></a> sets the light and dark color schemes</li>
+    <li>There are no classless, fluid classless, or conditional builds</li>
+  </ul>
+  <p>For every change, and what to use instead, see <a href="#migration">Migrating from Pico</a>.</p>
 </section>

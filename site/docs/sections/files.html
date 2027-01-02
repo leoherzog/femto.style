@@ -50,7 +50,7 @@
 </section>
 <section>
   <h2>The cost of <code>@import</code></h2>
-  <p>Medians with a cold cache, in Chrome and Firefox, over emulated links to a local HTTPS server set up like a CDN (2026-10-28 and 29).</p>
+  <p>Median times with an empty cache in Chrome and Firefox, over emulated links to a local HTTPS server set up like a CDN (October 2026).</p>
   <!-- [html-validate-disable-next prefer-native-element -- a named, focusable scroll container: a div with role="region", since a section element would add femto's section margin] -->
   <div class="overflow-auto" tabindex="0" role="region" aria-label="First contentful paint by link and protocol">
     <table>
@@ -103,7 +103,7 @@
       </tbody>
     </table>
   </div>
-  <p>On a first visit the <code>@import</code> entry costs about 2 extra round trips on HTTP/2 and HTTP/3, and 8 to 9 on HTTP/1.1. Repeat visits, from the cache, take about 19 ms either way.</p>
+  <p>On a first visit the <code>@import</code> entry costs 1.5 to 5 extra round trips on HTTP/2 and HTTP/3, and 8 to 13 on HTTP/1.1. Repeat visits, from the cache, take about 19 ms either way.</p>
 </section>
 <section>
   <h2>When to use the modules</h2>

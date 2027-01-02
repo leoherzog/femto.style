@@ -48,7 +48,7 @@
 </section>
 <section>
   <h2>Role button</h2>
-  <p><code>role="button"</code> makes another element, such as a link or a <code>&lt;summary&gt;</code>, look like a button.</p>
+  <p><code>role="button"</code> makes another element, such as a link or a <code>&lt;summary&gt;</code>, look like a button and be announced as one. It adds no behavior: a <code>&lt;div&gt;</code> also needs <code>tabindex="0"</code> and a script for Enter and Space, so prefer <code>&lt;button&gt;</code>.</p>
   <article aria-label="Role button example">
     <div role="button" tabindex="0">Div as a button</div>
     <footer class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;div role="button" tabindex="0"&gt;Div as a button&lt;/div&gt;</code></pre></footer>

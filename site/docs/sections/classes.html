@@ -4,9 +4,6 @@
   <p>Most of femto works from the elements alone; these are the classes and attributes it also reads.</p>
 </hgroup>
 <section>
-  <p>Headings, text, links, buttons, forms, tables, cards (<code>&lt;article&gt;</code>), accordions (<code>&lt;details&gt;</code>) and modals (<code>&lt;dialog&gt;</code>) need no classes. The classes and attributes below cover what HTML has no element for.</p>
-</section>
-<section>
   <h2>Layout</h2>
   <div class="overflow-auto">
     <table class="striped">
@@ -199,12 +196,12 @@
       </thead>
       <tbody>
         <tr>
-          <td><code>aria-current</code> (any value but <code>"false"</code>)</td>
+          <td><code>aria-current</code> (any value except <code>"false"</code>)</td>
           <td>Shows a link, button, or dropdown item as current, with its hover colors; in breadcrumbs, the current page as plain text. See <a href="#link">Link</a>.</td>
         </tr>
         <tr>
           <td><code>disabled</code>, <code>aria-disabled="true"</code></td>
-          <td>A not-allowed cursor; <code>aria-disabled="true"</code> on a <code>&lt;label&gt;</code> also dims it like a disabled field.</td>
+          <td>A disabled field or button, or a <code>&lt;label&gt;</code> with <code>aria-disabled="true"</code>, is dimmed and ignores the pointer. <code>aria-disabled="true"</code> gives other elements a not-allowed cursor.</td>
         </tr>
         <tr>
           <td><code>aria-controls</code></td>
@@ -213,7 +210,7 @@
       </tbody>
     </table>
   </div>
-  <p><code>utilities/accessibility.css</code> sets these cursors, and the focus outline and control states of <a href="#color-schemes">forced colors mode</a>. It also gives an element with both <code>hidden</code> and <code>aria-hidden="false"</code> a display and clips it while it does not have focus, but femto's <code>[hidden]</code> rule still hides it.</p>
+  <p><code>utilities/accessibility.css</code> sets these cursors, and the focus outline and control states of <a href="#color-schemes">forced colors mode</a>.</p>
 </section>
 <section>
   <h2>Direction</h2>

@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "femto",
-  "description": "femto's documentation. Semantic HTML made beautiful: link one stylesheet, and plain HTML looks clean and readable.",
+  "description": "The documentation of femto, a CSS framework that styles plain HTML, with no classes needed.",
   "start_url": "/",
   "icons": [
     {

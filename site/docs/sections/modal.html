@@ -70,18 +70,17 @@
 &lt;/dialog&gt;</code></pre></div>
 </section>
 <section>
-  <h2>Demo</h2>
   <article aria-label="Modal demo">
     <button type="button" data-modal-open="modal-demo">Open modal</button>
   </article>
 </section>
 <section>
   <h2>Opening and closing</h2>
-  <p>A dialog shows when it has the <code>open</code> attribute, which the <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement">HTMLDialogElement</a> methods <code>show()</code> and <code>showModal()</code> set. femto has no JavaScript: your script opens and closes the modal, and sets three classes on <code>&lt;html&gt;</code> that lock scrolling and run the animations:</p>
+  <p>Your script opens the dialog with <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement"><code>showModal()</code></a>, which makes the page behind it inert and lets Escape close it; <code>show()</code> and the <code>open</code> attribute do neither. The script also sets three classes on <code>&lt;html&gt;</code> that lock scrolling and run the animations:</p>
   <ul>
     <li><code>.modal-is-open</code> while a modal is open: the page behind it does not scroll and ignores the pointer.</li>
-    <li><code>.modal-is-opening</code> with it, during the opening animation.</li>
-    <li><code>.modal-is-closing</code> with it, during the closing animation.</li>
+    <li><code>.modal-is-opening</code> as well, during the opening animation.</li>
+    <li><code>.modal-is-closing</code> as well, during the closing animation.</li>
   </ul>
   <p><code>.modal-is-open</code> hides the page’s scrollbar; to keep the page from shifting, also set <code>--femto-scrollbar-width</code> on <code>&lt;html&gt;</code> to the scrollbar’s width. This script does all of it:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;button type="button" data-target="membership"&gt;Open modal&lt;/button&gt;

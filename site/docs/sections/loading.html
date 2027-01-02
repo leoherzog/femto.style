@@ -4,12 +4,12 @@
   <p><code>aria-busy="true"</code> shows a loading spinner before an element’s content.</p>
 </hgroup>
 <section>
-  <p>It works on any element but form fields, <code>&lt;form&gt;</code>, and <code>&lt;html&gt;</code>. In an empty element, the spinner is centered. On a block:</p>
+  <p>It works on every element except form fields, <code>&lt;form&gt;</code>, and <code>&lt;html&gt;</code>. In an empty element, the spinner is centered. On a block:</p>
   <article aria-label="Loading block example" aria-busy="true"></article>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;article aria-busy="true"&gt;&lt;/article&gt;</code></pre></div>
   <p>On an inline element:</p>
   <article aria-label="Loading inline example"><span aria-busy="true">Generating your link...</span><footer class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;span aria-busy="true"&gt;Generating your link...&lt;/span&gt;</code></pre></footer></article>
-  <p>On a button. A busy button or link ignores the pointer; give an empty button an <code>aria-label</code>:</p>
+  <p>On a button. A busy button or link ignores the pointer but not the keyboard, so add <code>disabled</code> to a button that must not be pressed twice. Give an empty button an <code>aria-label</code>:</p>
   <article aria-label="Loading button examples">
     <button type="button" aria-busy="true" aria-label="Please wait…"></button>
     <button type="button" aria-busy="true" aria-label="Please wait…" class="secondary"></button>

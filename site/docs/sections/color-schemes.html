@@ -1,12 +1,11 @@
 <hgroup>
   <p class="chapter">Customization</p>
   <h1 id="color-schemes">Color schemes</h1>
-  <p>femto has a light and a dark color scheme, which follow the visitor's system setting unless you choose one with <code>data-theme</code>.</p>
+  <p>femto has a light and a dark color scheme, which follow the visitor's system setting (<code>prefers-color-scheme</code>) unless you choose one with <code>data-theme</code>.</p>
 </hgroup>
 <section>
-  <p>By default, femto follows the visitor's system setting (<code>prefers-color-scheme</code>) on screen, and prints in the light scheme. To choose a scheme, set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> for the whole page, or on one element for a part of it.</p>
+  <p>Pages print in the light scheme by default. To choose a scheme, set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> for the whole page, or on one element for a part of it.</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-html">&lt;html lang="en" data-theme="dark"&gt;</code></pre></div>
-  <p>This button sets <code>data-theme</code> on this page's <code>&lt;html&gt;</code>:</p>
   <article aria-label="Color scheme switcher" id="theme-switcher">
     <button type="button" class="contrast" data-scheme-switcher><span role="img" aria-hidden="true">☀️</span>Turn on dark mode</button>
   </article>
@@ -64,7 +63,7 @@
   </ul>
   <details>
     <summary>Pairs and <code>light-dark()</code></summary>
-    <p>A token that femto or a theme gives a light and a dark value combines its pair with <code>light-dark()</code>: <code>--femto-primary</code> is <code>light-dark(var(--femto-light-primary), var(--femto-dark-primary))</code>. Other color tokens have no pair: those with one value, such as <code>--femto-primary-background</code>, and those set from another token, such as <code>--femto-primary-hover-underline</code>, which follows <code>--femto-primary-hover</code> in each scheme. <code>--femto-box-shadow</code> uses <code>light-dark()</code> in each of its layers. <code>data-theme</code> also switches the form validation icons, which <code>light-dark()</code> cannot carry.</p>
+    <p>A token that femto or a theme gives a light and a dark value combines its pair with <code>light-dark()</code>: <code>--femto-primary</code> is <code>light-dark(var(--femto-light-primary), var(--femto-dark-primary))</code>. Other color tokens have no pair: those with one value, such as <code>--femto-primary-background</code>, and those set from another token, such as <code>--femto-primary-hover-underline</code>, which follows <code>--femto-primary-hover</code> in each scheme. <code>--femto-box-shadow</code> uses <code>light-dark()</code> in each of its layers.</p>
   </details>
   <p>For example, this override gives the page a background of your own in each scheme:</p>
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-css">:root {
@@ -72,7 +71,7 @@
   --femto-dark-background-color: #101418;
 }</code></pre></div>
   <p>femto combines each pair into its token on <code>:root</code> and <code>:host</code>, so a <code>--femto-light-*</code> or <code>--femto-dark-*</code> token set on another element does not change femto's colors. To change a color in one part of a page, set the token itself on that element, such as <code>--femto-primary</code> on a card. <a href="#css-variables">CSS variables</a> has more on overrides, and links to the files that declare the tokens' defaults.</p>
-  <p>Browsers without <code>light-dark()</code> get the light scheme only, and bundlers that rewrite it break color schemes: see <a href="#browser-support">Browser support</a>.</p>
+  <p>Browsers without <code>light-dark()</code> get the light scheme only: see <a href="#browser-support">Browser support</a>. Bundlers that rewrite it break <code>data-theme</code> on elements: <a href="#quick-start">Quick start</a> has the fix.</p>
 </section>
 <section>
   <h2>The color-scheme property</h2>
@@ -80,10 +79,10 @@
   <div class="code"><button type="button" data-tooltip="Copy code" data-placement="left" data-copy-link><span role="img" aria-label="Copy code">⧉</span></button><pre><code class="language-css">aside {
   color-scheme: dark;
 }</code></pre></div>
-  <p><code>data-theme</code> is still the way to theme an element: it also switches the form validation icons, which <code>light-dark()</code> cannot carry.</p>
+  <p>Prefer <code>data-theme</code> for your elements: it also switches the form validation icons, which are images, and <code>light-dark()</code> takes only colors.</p>
   <p>A <code>color-scheme</code> of your own on the root or on a <code>data-theme</code> element can win over <code>data-theme</code>: <code>:root { color-scheme: light dark; }</code>, loaded after femto, overrides <code>data-theme="dark"</code> on <code>&lt;html&gt;</code>.</p>
 </section>
 <section>
   <h2>Forced colors</h2>
-  <p>In forced colors mode, such as a Windows contrast theme, the browser replaces femto's colors with the system's. femto then draws focus as a <code>Highlight</code> outline, and the state of checkboxes, radios, and switches and the tracks of <code>&lt;progress&gt;</code> and range sliders in system colors.</p>
+  <p>In forced colors mode, such as a Windows contrast theme, the browser replaces femto's colors with the system's. femto then draws a <code>Highlight</code> outline on focus, and uses system colors for the state of checkboxes, radios, and switches and the tracks of <code>&lt;progress&gt;</code> and range sliders.</p>
 </section>
